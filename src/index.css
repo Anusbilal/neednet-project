@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+	--color-background-100: #fafafa;
+	--color-primary-400: #0064d2;
+	--color-primary-300: #9fc9f7;
+	--color-border: #dadada;
+	--color-text-400: #212121;
+	--color-text-300: #a0a0a0;
+
+	/* shadow */
+
+	--shadow-form: 0 4px 4px 0px rgba(0, 0, 0, 0.03);
+}
+
+* {
+	font-family: "Urbanist";
+}
+
+@layer base {
+	body {
+		@apply bg-background-100  text-text-400;
+	}
+
+	input[type="number"]::-webkit-outer-spin-button,
+	input[type="number"]::-webkit-inner-spin-button,
+	input[type="number"] {
+		-webkit-appearance: none;
+		margin: 0;
+		-moz-appearance: textfield !important;
+	}
+	::-webkit-scrollbar {
+		@apply w-[2px] h-[2px] !overflow-y-auto;
+	}
+
+	::-webkit-scrollbar-thumb {
+		@apply bg-primary-400 rounded-[2px];
+	}
+
+	::-webkit-scrollbar-track {
+		@apply bg-border rounded-[2px];
+	}
+}
+
+input[type="password"] {
+	@apply font-semibold text-xl tracking-wider;
+}

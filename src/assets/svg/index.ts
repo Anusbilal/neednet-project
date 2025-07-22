@@ -1,0 +1,15 @@
+export { default as LogoIcon } from "./LogoIcon.svg?react";
+export { default as CrossIcon } from "./CrossIcon.svg?react";
+export { default as LoginIllustrationIcon } from "./LoginIllustrationIcon.svg";
+export { default as RestaurantIllustrationIcon } from "./RestaurantIllustrationIcon.svg";
+export { default as RiderIllustrationIcon } from "./RiderIllustrationIcon.svg";
+export { default as ArrowIcon } from "./ArrowIcon.svg?react";
+export { default as EyeCloseIcon } from "./EyeCloseIcon.svg?react";
+export { default as UserIcon } from "./UserIcon.svg?react";
+export { default as PasswordIcon } from "./PasswordIcon.svg?react";
+export { default as EyeIcon } from "./EyeIcon.svg?react";
+export { default as RestaurantIcon } from "./RestaurantIcon.svg?react";
+export { default as EmailIcon } from "./EmailIcon.svg?react";
+export { default as LocationIcon } from "./LocationIcon.svg?react";
+export { default as CarIcon } from "./CarIcon.svg?react";
+export { default as CallIcon } from "./CallIcon.svg?react";
