@@ -26,7 +26,7 @@ const useRiderRegistration = () => {
 		setTimeout(() => {
 			setLoading(false);
 			setRiderData({});
-			navigate("/rider/home");
+			navigate("/login");
 		}, 4000);
 
 		console.log({ riderData });

@@ -7,11 +7,17 @@ import PrimaryButton from "../buttons/PrimaryButton";
 type TProps = {
 	data: (typeof RESTAURANT_HOME_TABS)[number][];
 	onCreateTask?: () => void;
+	containerClassName?: string;
 };
 
-const HomeTabs = ({ data, onCreateTask }: TProps) => {
+const HomeTabs = ({ data, onCreateTask, containerClassName }: TProps) => {
 	return (
-		<div className='flex flex-col md:flex-row items-end md:items-center self-center gap-8 w-full md:w-auto md:gap-5'>
+		<div
+			className={cn(
+				"flex  flex-col md:flex-row items-end justify-end md:items-center self-center min-h-[51px]   gap-8 w-full md:w-auto md:gap-5 sticky bottom-0 md:relative z-10",
+				containerClassName,
+			)}
+		>
 			{onCreateTask && (
 				<PrimaryButton
 					text='+ Create Task'
@@ -22,8 +28,8 @@ const HomeTabs = ({ data, onCreateTask }: TProps) => {
 
 			<div
 				className={cn(
-					"flex items-center justify-between h-[68px] ml-20 md:max-w-[500px] py-[5px] md:py-[10px] px-5 md:rounded-[34px]  w-full md:border border-t border-border bg-white shadow-[0px_8px_8px_0px_#00000008] ",
-					!onCreateTask && "ml-0",
+					"flex items-center justify-between h-[50px] md:h-[68px] md:ml-20 md:max-w-[500px] py-[5px] md:py-[10px] px-5 md:rounded-[34px]   w-full md:border border-t border-border bg-white shadow-[0px_8px_8px_0px_#00000008] ",
+					!onCreateTask && "md:ml-0",
 				)}
 			>
 				{data.map((item, index) => (

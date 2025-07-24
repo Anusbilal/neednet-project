@@ -22,8 +22,13 @@ const useLogin = () => {
 		setLoading(true);
 		setTimeout(() => {
 			setLoading(false);
+			navigate(
+				userData?.user_name === "restaurant@gmail.com"
+					? "/restaurant/home"
+					: "/rider/home",
+			);
+
 			setUserData({});
-			navigate("/restaurant/home");
 		}, 4000);
 
 		console.log({ userData });

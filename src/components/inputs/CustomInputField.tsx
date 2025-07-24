@@ -44,7 +44,7 @@ const CustomInputField = ({
 						" font-normal text-sm placeholder:text-text-300 focus:outline-none w-full",
 						props.type === "password" &&
 							props.value &&
-							"text-2xl font-bold tracking-wider",
+							"text-xl font-bold tracking-wider",
 					)}
 					{...props}
 				/>

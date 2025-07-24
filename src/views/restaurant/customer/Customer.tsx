@@ -7,7 +7,7 @@ const RestaurantCustomer = () => {
 		useRestaurantCustomer();
 
 	return (
-		<Layout>
+		<Layout className='gap-6'>
 			<div className='flex-1 flex flex-col gap-5 w-full max-w-[1138px] px-3'>
 				<SearchInput
 					placeholder='Search customer by email or phone'
