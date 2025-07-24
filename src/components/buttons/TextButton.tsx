@@ -17,7 +17,7 @@ const TextButton = ({
 	return (
 		<button
 			className={cn(
-				"flex md:items-center  cursor-pointer gap-2 font-semibold text-sm text-primary-400",
+				"flex md:items-center  cursor-pointer gap-2 font-semibold text-sm focus-visible:outline-none text-primary-400",
 				className,
 			)}
 			{...props}

@@ -1,0 +1,18 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_502_1694)">
+<mask id="mask0_502_1694" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<path d="M20 0H0V20H20V0Z" fill="white" style="fill:white;fill-opacity:1;"/>
+</mask>
+<g mask="url(#mask0_502_1694)">
+<path d="M9.58366 17.5C13.9587 17.5 17.5003 13.9583 17.5003 9.58332C17.5003 5.20832 13.9587 1.66666 9.58366 1.66666C5.20866 1.66666 1.66699 5.20832 1.66699 9.58332C1.66699 13.9583 5.20866 17.5 9.58366 17.5Z" stroke="#DADADA" style="stroke:#DADADA;stroke:color(display-p3 0.8549 0.8549 0.8549);stroke-opacity:1;" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path opacity="0.4" d="M18.3337 18.3333L16.667 16.6667" stroke="#DADADA" style="stroke:#DADADA;stroke:color(display-p3 0.8549 0.8549 0.8549);stroke-opacity:1;" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path opacity="0.4" d="M7.08398 8.33331H12.084" stroke="#DADADA" style="stroke:#DADADA;stroke:color(display-p3 0.8549 0.8549 0.8549);stroke-opacity:1;" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path opacity="0.4" d="M7.08398 10.8333H9.58398" stroke="#DADADA" style="stroke:#DADADA;stroke:color(display-p3 0.8549 0.8549 0.8549);stroke-opacity:1;" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_502_1694">
+<rect width="20" height="20" fill="white" style="fill:white;fill-opacity:1;"/>
+</clipPath>
+</defs>
+</svg>

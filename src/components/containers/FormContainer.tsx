@@ -18,7 +18,7 @@ const FormContainer = ({ children, className, onClickClose }: TProps) => {
 		>
 			{onClickClose && (
 				<CrossIcon
-					className='size-6 absolute md:top-10 md:right-10 top-6 right-6 cursor-pointer'
+					className='size-6 absolute md:top-10 md:right-10 top-2 right-4 cursor-pointer'
 					onClick={onClickClose}
 				/>
 			)}

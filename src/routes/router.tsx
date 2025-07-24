@@ -1,25 +1,137 @@
 import { createBrowserRouter, Navigate } from "react-router";
-import { LandingPage, Login, RegisterRestaurant, RegisterRider } from "~/views";
+import { FormLayout } from "~/components";
+import {
+	ChangePassword,
+	LandingPage,
+	Login,
+	RegisterRestaurant,
+	RegisterRider,
+	ResetPassword,
+	RestaurantAccountDetails,
+	RestaurantCustomer,
+	RestaurantHome,
+	RiderAccountDetails,
+	SetPassword,
+	RestaurantTask,
+	RestaurantHistory,
+	RiderHome,
+	RiderMyTask,
+	RiderTaskDetails,
+} from "~/views";
 
 export const router = createBrowserRouter([
 	{
-		path: "/landing-page",
+		path: "/",
 		element: <LandingPage />,
 	},
 	{
-		path: "/login",
-		element: <Login />,
+		path: "/restaurant",
+		children: [
+			{
+				index: true,
+				element: <Navigate to='/restaurant/home' replace />,
+			},
+			{
+				path: "home",
+				element: <RestaurantHome />,
+			},
+			{
+				path: "customer",
+				element: <RestaurantCustomer />,
+			},
+			{
+				path: "history",
+				element: <RestaurantHistory />,
+			},
+			{
+				element: <FormLayout />,
+				children: [
+					{
+						path: "register",
+						element: <RegisterRestaurant />,
+					},
+					{
+						path: "account-details",
+						element: <RestaurantAccountDetails />,
+					},
+					{
+						path: "change-password",
+						element: <ChangePassword />,
+					},
+					{
+						path: "create-task",
+						element: <RestaurantTask />,
+					},
+					{
+						path: "update-task",
+						element: <RestaurantTask />,
+					},
+				],
+			},
+		],
 	},
+
 	{
-		path: "/register-restaurant",
-		element: <RegisterRestaurant />,
+		path: "/rider",
+		children: [
+			{
+				index: true,
+				element: <Navigate to='/rider/home' replace />,
+			},
+			{
+				path: "home",
+				element: <RiderHome />,
+			},
+			{
+				path: "my-tasks",
+				element: <RiderMyTask />,
+			},
+
+			{
+				element: <FormLayout />,
+				children: [
+					{
+						path: "task-details",
+						element: <RiderTaskDetails />,
+					},
+					{
+						path: "register",
+						element: <RegisterRider />,
+					},
+					{
+						path: "account-details",
+						element: <RiderAccountDetails />,
+					},
+					{
+						path: "change-password",
+						element: <ChangePassword />,
+					},
+				],
+			},
+		],
 	},
+
 	{
-		path: "/register-rider",
-		element: <RegisterRider />,
+		element: <FormLayout />,
+		children: [
+			{
+				index: true,
+				path: "/login",
+				element: <Login />,
+			},
+			{
+				path: "/set-password",
+				element: <SetPassword />,
+			},
+			{
+				path: "/reset-password",
+				element: <ResetPassword />,
+			},
+		],
 	},
+
 	{
 		path: "*",
-		element: <Navigate to='/landing-page' replace />,
+		element: <Navigate to='/' replace />,
 	},
 ]);

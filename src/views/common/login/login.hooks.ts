@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import type { TUser } from "~/types/user.types";
+import type { TUser } from "~/types/auth.types";
 
 const useLogin = () => {
-	const [showPassword, setShowPassword] = useState(true);
+	const [showPassword, setShowPassword] = useState(false);
 	const [userData, setUserData] = useState<Partial<TUser>>({});
 	const [loading, setLoading] = useState(false);
 	const navigate = useNavigate();
@@ -17,12 +17,13 @@ const useLogin = () => {
 			}));
 		};
 
-	const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
+	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setTimeout(() => {
 			setLoading(false);
 			setUserData({});
+			navigate("/restaurant/home");
 		}, 4000);
 
 		console.log({ userData });
@@ -31,7 +32,7 @@ const useLogin = () => {
 	return {
 		setShowPassword,
 		showPassword,
-		handleLogin,
+		handleSubmit,
 		handleChange,
 		userData,
 		setUserData,

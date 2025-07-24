@@ -2,11 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import type { TRider } from "~/types/rider.types";
 
-const useRiderRegistration = () => {
-	const [showPassword, setShowPassword] = useState({
-		password: true,
-		confirmPassword: true,
-	});
+const useRiderAccountDetails = () => {
 	const [riderData, setRiderData] = useState<Partial<TRider>>({});
 	const navigate = useNavigate();
 	const [loading, setLoading] = useState(false);
@@ -20,22 +16,20 @@ const useRiderRegistration = () => {
 			}));
 		};
 
-	const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
+	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setTimeout(() => {
 			setLoading(false);
 			setRiderData({});
-			navigate("/login");
+			// navigate("/login");
 		}, 4000);
 
 		console.log({ riderData });
 	};
 
 	return {
-		setShowPassword,
-		showPassword,
-		handleLogin,
+		handleSubmit,
 		handleChange,
 		riderData,
 		setRiderData,
@@ -43,4 +37,4 @@ const useRiderRegistration = () => {
 		navigate,
 	};
 };
-export default useRiderRegistration;
+export default useRiderAccountDetails;

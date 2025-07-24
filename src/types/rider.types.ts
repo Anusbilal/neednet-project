@@ -7,4 +7,6 @@ export type TRider = {
 	password: string;
 	address: string;
 	confrim_password: string;
+	handle: string;
+	payment: string;
 };

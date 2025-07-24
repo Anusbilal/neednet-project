@@ -2,11 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import type { TRestaurant } from "~/types/restaurant.types";
 
-const useRestaurantRegistration = () => {
-	const [showPassword, setShowPassword] = useState({
-		password: true,
-		confirmPassword: true,
-	});
+const useRestaurantAccountDetails = () => {
 	const [restaurantData, setRestaurantData] = useState<Partial<TRestaurant>>(
 		{},
 	);
@@ -22,22 +18,20 @@ const useRestaurantRegistration = () => {
 			}));
 		};
 
-	const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
+	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setTimeout(() => {
 			setLoading(false);
 			setRestaurantData({});
-			navigate("/login");
+			navigate("/restaurant/account-details");
 		}, 4000);
 
 		console.log({ restaurantData });
 	};
 
 	return {
-		setShowPassword,
-		showPassword,
-		handleLogin,
+		handleSubmit,
 		handleChange,
 		restaurantData,
 		setRestaurantData,
@@ -45,4 +39,4 @@ const useRestaurantRegistration = () => {
 		navigate,
 	};
 };
-export default useRestaurantRegistration;
+export default useRestaurantAccountDetails;

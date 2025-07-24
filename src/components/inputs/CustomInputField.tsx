@@ -21,29 +21,37 @@ const CustomInputField = ({
 	...props
 }: TProps) => {
 	return (
-		<div className={cn("gap-2 flex flex-col w-full", containerClassName)}>
-			<label htmlFor={name} className='font-semibold text-sm'>
-				{label}
-			</label>
+		<div className={cn("gap-2 flex flex-col w-full ", containerClassName)}>
+			{label && (
+				<label htmlFor={name} className='font-semibold text-sm'>
+					{label}
+				</label>
+			)}
 
 			<div
 				className={cn(
-					"px-4 gap-3 flex items-center border py-[13px] bg-white overflow-hidden border-border rounded-[4px] h-[50px]",
+					"px-4 gap-3 flex items-center border py-[13px] bg-white overflow-hidden border-border rounded-[4px] h-[50px] w-full",
+					props.disabled && "bg-transparent",
 					className,
 				)}
 			>
-				{PreIcon && <PreIcon className='size-6' />}
+				{PreIcon && <PreIcon className='size-6 shrink-0' />}
 
 				<input
 					id={name}
 					name={name}
-					className='flex-1 font-normal text-sm placeholder:text-text-300 focus:outline-none'
+					className={cn(
+						" font-normal text-sm placeholder:text-text-300 focus:outline-none w-full",
+						props.type === "password" &&
+							props.value &&
+							"text-2xl font-bold tracking-wider",
+					)}
 					{...props}
 				/>
 
 				{PostIcon && (
 					<PostIcon
-						className='size-6 cursor-pointer'
+						className='size-6 !shrink-0 cursor-pointer'
 						onClick={onViewPassword}
 					/>
 				)}
