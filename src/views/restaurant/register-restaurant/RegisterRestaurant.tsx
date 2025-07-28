@@ -67,20 +67,13 @@ const RegisterRestaurant = () => {
 					/>
 
 					<CustomInputField
-						name='password'
-						type={showPassword.password ? "text" : "password"}
-						preIcon={PasswordIcon}
-						label='Password'
-						placeholder='Enter your password'
-						postIcon={showPassword.password ? EyeCloseIcon : EyeIcon}
-						onViewPassword={() =>
-							setShowPassword((prev) => ({
-								...prev,
-								password: !prev.password,
-							}))
-						}
+						name='email'
+						type='email'
+						preIcon={EmailIcon}
+						label='Email'
+						placeholder='Enter your email address'
 						required
-						value={restaurantData.password || ""}
+						value={restaurantData.email || ""}
 						onChange={handleChange(setRestaurantData)}
 						disabled={loading}
 					/>
@@ -101,13 +94,20 @@ const RegisterRestaurant = () => {
 					/>
 
 					<CustomInputField
-						name='email'
-						type='email'
-						preIcon={EmailIcon}
-						label='Email'
-						placeholder='Enter your email address'
+						name='password'
+						type={showPassword.password ? "text" : "password"}
+						preIcon={PasswordIcon}
+						label='Password'
+						placeholder='Enter your password'
+						postIcon={showPassword.password ? EyeCloseIcon : EyeIcon}
+						onViewPassword={() =>
+							setShowPassword((prev) => ({
+								...prev,
+								password: !prev.password,
+							}))
+						}
 						required
-						value={restaurantData.email || ""}
+						value={restaurantData.password || ""}
 						onChange={handleChange(setRestaurantData)}
 						disabled={loading}
 					/>

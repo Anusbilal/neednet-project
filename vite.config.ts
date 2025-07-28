@@ -17,6 +17,43 @@ export default defineConfig({
 			devOptions: {
 				enabled: true,
 			},
+			includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
+			manifest: {
+				name: "NeedNet",
+				short_name: "NeedNet",
+				icons: [
+					{
+						src: "/pwa-192x192.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "any",
+					},
+					{
+						src: "/pwa-512x512.png",
+						sizes: "512x512",
+						type: "image/png",
+						purpose: "any",
+					},
+					{
+						src: "/pwa-maskable-192x192.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "maskable",
+					},
+					{
+						src: "/pwa-maskable-512x512.png",
+						sizes: "512x512",
+						type: "image/png",
+						purpose: "maskable",
+					},
+				],
+				start_url: "/",
+				display: "standalone",
+				background_color: "#fafafa",
+				theme_color: "#0064d2",
+				description:
+					"NeedNet is a Progressive Web App that allows Restaurants to create and manage delivery gigs and the rider to accept and complete that gigs.",
+			},
 		}),
 	],
 });
