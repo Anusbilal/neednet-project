@@ -1,23 +1,32 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { Navigate, Outlet } from "react-router-dom";
-import { jwtDecode } from "jwt-decode";
+import useAuth from "~/hooks/useAuth";
 
-const ProtectedRoutes = () => {
-	const token = localStorage.getItem("token");
+type TProps = {
+	role: "restaurant" | "rider";
+};
 
-	type JwtPayload = { exp: number };
-	let isAuthenticated = false;
-	if (token) {
-		try {
-			const decoded = jwtDecode<JwtPayload>(token);
-			if (decoded && decoded.exp && decoded.exp * 1000 > Date.now()) {
-				isAuthenticated = true;
-			}
-		} catch {
-			isAuthenticated = false;
-		}
+const ProtectedRoutes = ({ role }: TProps) => {
+	const queryClient = useQueryClient();
+	const { isAuthChecked } = useAuth();
+	const userData = queryClient.getQueryData<{ role: string; uid: string }>([
+		"user",
+	]);
+
+	const isAuthenticated = !!userData?.uid;
+	const isAuthorized = userData?.role === role;
+
+	if (!isAuthChecked) return null;
+
+	if (!isAuthenticated) {
+		return <Navigate to='/login' replace />;
 	}
 
-	return isAuthenticated ? <Outlet /> : <Navigate to='/login' replace /> ;
+	if (!isAuthorized) {
+		return <Navigate to='/' replace />;
+	}
+
+	return <Outlet />;
 };
 
 export default ProtectedRoutes;

@@ -12,6 +12,7 @@ export { default as RadioInputField } from "./inputs/RadioInputField";
 export { default as FilterButtons } from "./inputs/FilterButtons";
 export { default as ImagePicker } from "./inputs/ImagePicker";
 export { default as CustomDatePicker } from "./inputs/CustomDatePicker";
+export { default as CustomPlacesAutocomplete } from "./inputs/CustomPlacesAutocomplete";
 export { default as SearchInput } from "./inputs/SearchInput";
 export { default as HomeTabs } from "./inputs/HomeTabs";
 export { default as Layout } from "./layouts/Layout";

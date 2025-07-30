@@ -10,6 +10,7 @@ import {
 } from "~/assets/svg";
 import {
 	CustomInputField,
+	CustomPlacesAutocomplete,
 	FormContainer,
 	PrimaryButton,
 	TextButton,
@@ -18,14 +19,14 @@ import useRiderRegistration from "./register-rider.hook";
 
 const RegisterRider = () => {
 	const {
-		handleChange,
-		handleSubmit,
-		loading,
-		riderData,
-		setRiderData,
 		setShowPassword,
 		showPassword,
+		handleSubmit,
+		handleChange,
+		fieldErrors,
+		handleSelectPlace,
 		navigate,
+		riderData,
 	} = useRiderRegistration();
 
 	return (
@@ -52,8 +53,8 @@ const RegisterRider = () => {
 						placeholder='Enter your full name'
 						required
 						value={riderData.name || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.name}
 					/>
 
 					<CustomInputField
@@ -63,8 +64,8 @@ const RegisterRider = () => {
 						placeholder='Enter your vehicle number'
 						required
 						value={riderData.vehicle_number || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.vehicle_number}
 						type='number'
 					/>
 					<CustomInputField
@@ -74,19 +75,18 @@ const RegisterRider = () => {
 						placeholder='Enter your vehicle type'
 						required
 						value={riderData.vehicle_type || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.vehicle_type}
 					/>
 
-					<CustomInputField
+					<CustomPlacesAutocomplete
 						name='address'
 						preIcon={LocationIcon}
 						label='Address'
 						placeholder='Enter your address'
 						required
-						value={riderData.address || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onPlaceSelect={handleSelectPlace}
+						errorMessage={fieldErrors?.address}
 					/>
 				</div>
 
@@ -101,8 +101,8 @@ const RegisterRider = () => {
 						placeholder='Enter your email address'
 						required
 						value={riderData.email || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.email}
 					/>
 
 					<CustomInputField
@@ -112,8 +112,8 @@ const RegisterRider = () => {
 						placeholder='Enter your phone'
 						required
 						value={riderData.phone || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.phone}
 						type='number'
 					/>
 
@@ -132,8 +132,8 @@ const RegisterRider = () => {
 						}
 						required
 						value={riderData.password || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.password}
 					/>
 
 					<CustomInputField
@@ -151,18 +151,13 @@ const RegisterRider = () => {
 						}
 						required
 						value={riderData.confrim_password || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.confrim_password}
 					/>
 				</div>
 			</form>
 
-			<PrimaryButton
-				text='Register'
-				type='submit'
-				isLoading={loading}
-				form='registerRider'
-			/>
+			<PrimaryButton text='Register' type='submit' form='registerRider' />
 
 			<span className='text-sm inline-flex gap-1 text-center self-center'>
 				Don’t have an account?{" "}

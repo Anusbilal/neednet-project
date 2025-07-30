@@ -1,6 +1,14 @@
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
+import type { TSelectPlace } from "~/components/inputs/CustomPlacesAutocomplete";
+import { validateWithZod } from "~/helper/error-handling";
+import { handleFirebaseError } from "~/helper/handleFirebaseError";
+import { useLoading } from "~/hooks";
+import { createRestaurant } from "~/services/restaurant.service";
 import type { TRestaurant } from "~/types/restaurant.types";
+import { createRestaurantSchema } from "~/validation/restaurant.schema";
 
 const useRestaurantRegistration = () => {
 	const [showPassword, setShowPassword] = useState({
@@ -10,28 +18,65 @@ const useRestaurantRegistration = () => {
 	const [restaurantData, setRestaurantData] = useState<Partial<TRestaurant>>(
 		{},
 	);
-	const navigate = useNavigate();
-	const [loading, setLoading] = useState(false);
+	const { startLoading, stopLoading } = useLoading();
+	const [fieldErrors, setFieldErrors] = useState<Partial<TRestaurant> | null>(
+		{},
+	);
 
-	const handleChange =
-		(setter: React.Dispatch<React.SetStateAction<Partial<TRestaurant>>>) =>
-		(event: React.ChangeEvent<HTMLInputElement>) => {
-			setter((prev) => ({
-				...prev,
-				[event.target.name]: event.target.value,
-			}));
-		};
+	const navigate = useNavigate();
+
+	const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+		setRestaurantData((prev) => ({
+			...prev,
+			[event.target.name]: event.target.value,
+		}));
+
+		setFieldErrors((prevErrors) => {
+			if (!prevErrors) return null;
+			return {
+				...prevErrors,
+				[event.target.name]: undefined,
+			};
+		});
+	};
 
 	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		setLoading(true);
-		setTimeout(() => {
-			setLoading(false);
-			setRestaurantData({});
-			navigate("/login");
-		}, 4000);
 
-		console.log({ restaurantData });
+		try {
+			setFieldErrors(null);
+
+			validateWithZod(createRestaurantSchema, restaurantData);
+
+			createRestaurantMutation.mutate(restaurantData);
+		} catch (validationErrors) {
+			setFieldErrors(validationErrors as TRestaurant);
+		}
+	};
+
+	const createRestaurantMutation = useMutation({
+		mutationFn: createRestaurant,
+		onMutate: startLoading,
+		onSuccess: (data) => {
+			if (data) {
+				navigate("/login");
+				setRestaurantData({});
+				toast.success("Restaurant created successfully");
+			}
+		},
+		onError: handleFirebaseError,
+		onSettled: stopLoading,
+	});
+
+	const handleSelectPlace = (data: TSelectPlace) => {
+		setRestaurantData((prev) => ({
+			...prev,
+			location: {
+				lat: data.lat,
+				lng: data.lng,
+			},
+			address: data.address,
+		}));
 	};
 
 	return {
@@ -40,9 +85,9 @@ const useRestaurantRegistration = () => {
 		handleSubmit,
 		handleChange,
 		restaurantData,
-		setRestaurantData,
-		loading,
 		navigate,
+		fieldErrors,
+		handleSelectPlace,
 	};
 };
 export default useRestaurantRegistration;

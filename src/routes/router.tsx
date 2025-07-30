@@ -18,93 +18,122 @@ import {
 	RiderMyTask,
 	RiderTaskDetails,
 } from "~/views";
+import ProtectedRoutes from "./ProtectedRoutes";
+import PublicRoutes from "./PublicRoutes";
 
 export const router = createBrowserRouter([
-	{
-		path: "/",
-		element: <LandingPage />,
-	},
 	{
 		path: "/restaurant",
 		children: [
 			{
-				index: true,
-				element: <Navigate to='/restaurant/home' replace />,
-			},
-			{
-				path: "home",
-				element: <RestaurantHome />,
-			},
-			{
-				path: "customer",
-				element: <RestaurantCustomer />,
-			},
-			{
-				path: "history",
-				element: <RestaurantHistory />,
-			},
-			{
-				element: <FormLayout />,
+				element: <PublicRoutes />,
 				children: [
 					{
-						path: "register",
-						element: <RegisterRestaurant />,
+						element: <FormLayout />,
+						children: [
+							{
+								path: "register",
+								element: <RegisterRestaurant />,
+							},
+						],
+					},
+				],
+			},
+
+			{
+				element: <ProtectedRoutes role='restaurant' />,
+				children: [
+					{
+						index: true,
+						element: <Navigate to='/restaurant/home' replace />,
 					},
 					{
-						path: "account-details",
-						element: <RestaurantAccountDetails />,
+						path: "home",
+						element: <RestaurantHome />,
 					},
 					{
-						path: "change-password",
-						element: <ChangePassword />,
+						path: "customer",
+						element: <RestaurantCustomer />,
 					},
 					{
-						path: "create-task",
-						element: <RestaurantTask />,
+						path: "history",
+						element: <RestaurantHistory />,
 					},
 					{
-						path: "update-task",
-						element: <RestaurantTask />,
+						element: <FormLayout />,
+						children: [
+							{
+								path: "account-details",
+								element: <RestaurantAccountDetails />,
+							},
+							{
+								path: "change-password",
+								element: <ChangePassword />,
+							},
+							{
+								path: "create-task",
+								element: <RestaurantTask />,
+							},
+							{
+								path: "update-task",
+								element: <RestaurantTask />,
+							},
+						],
 					},
 				],
 			},
 		],
 	},
-
 	{
 		path: "/rider",
 		children: [
 			{
-				index: true,
-				element: <Navigate to='/rider/home' replace />,
-			},
-			{
-				path: "home",
-				element: <RiderHome />,
-			},
-			{
-				path: "my-tasks",
-				element: <RiderMyTask />,
+				element: <PublicRoutes />,
+				children: [
+					{
+						element: <FormLayout />,
+						children: [
+							{
+								path: "register",
+								element: <RegisterRider />,
+							},
+						],
+					},
+				],
 			},
 
 			{
-				element: <FormLayout />,
+				element: <ProtectedRoutes role='rider' />,
 				children: [
 					{
-						path: "task-details",
-						element: <RiderTaskDetails />,
+						index: true,
+						element: <Navigate to='/rider/home' replace />,
 					},
 					{
-						path: "register",
-						element: <RegisterRider />,
+						path: "home",
+						element: <RiderHome />,
 					},
 					{
-						path: "account-details",
-						element: <RiderAccountDetails />,
+						path: "my-tasks",
+						element: <RiderMyTask />,
 					},
 					{
-						path: "change-password",
-						element: <ChangePassword />,
+						element: <FormLayout />,
+						children: [
+							{
+								path: "task-details",
+								element: <RiderTaskDetails />,
+							},
+
+							{
+								path: "account-details",
+								element: <RiderAccountDetails />,
+							},
+							{
+								path: "change-password",
+								element: <ChangePassword />,
+							},
+						],
 					},
 				],
 			},
@@ -112,26 +141,36 @@ export const router = createBrowserRouter([
 	},
 
 	{
-		element: <FormLayout />,
+		element: <PublicRoutes />,
 		children: [
 			{
-				index: true,
-				path: "/login",
-				element: <Login />,
+				element: <FormLayout />,
+				children: [
+					{
+						index: true,
+						path: "/login",
+						element: <Login />,
+					},
+					{
+						path: "/set-password",
+						element: <SetPassword />,
+					},
+					{
+						path: "/reset-password",
+						element: <ResetPassword />,
+					},
+				],
 			},
+
 			{
-				path: "/set-password",
-				element: <SetPassword />,
+				path: "/",
+				element: <LandingPage />,
 			},
+
 			{
-				path: "/reset-password",
-				element: <ResetPassword />,
+				path: "*",
+				element: <Navigate to='/' replace />,
 			},
 		],
-	},
-
-	{
-		path: "*",
-		element: <Navigate to='/' replace />,
 	},
 ]);

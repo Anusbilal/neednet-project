@@ -34,3 +34,5 @@ export { default as InfoIcon } from "./InfoIcon.svg?react";
 export { default as DirectionIcon } from "./DirectionIcon.svg?react";
 export { default as PhoneIcon } from "./PhoneIcon.svg?react";
 export { default as ImageCrossIcon } from "./ImageCrossIcon.svg?react";
+export { default as ErrorIcon } from "./ErrorIcon.svg?react";
+export { default as CheckIcon } from "./CheckIcon.svg?react";

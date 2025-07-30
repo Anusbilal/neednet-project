@@ -11,6 +11,8 @@ import {
 	TextButton,
 } from "~/components";
 import useRestaurantAccountDetails from "./restaurant-account-details.hook";
+import { signOut } from "firebase/auth";
+import { auth } from "~/firebase";
 
 const RestaurantAccountDetails = () => {
 	const {
@@ -45,12 +47,12 @@ const RestaurantAccountDetails = () => {
 			>
 				<div className='flex flex-col gap-[30px] '>
 					<CustomInputField
-						name='restaurant_name'
+						name='name'
 						preIcon={RestaurantIcon}
 						label='Restaurant Name'
 						placeholder='Enter your restaurant name'
 						required
-						value={restaurantData.restaurant_name || ""}
+						value={restaurantData.name || ""}
 						onChange={handleChange(setRestaurantData)}
 						disabled={loading}
 					/>
@@ -98,7 +100,6 @@ const RestaurantAccountDetails = () => {
 			<PrimaryButton
 				text='Update'
 				type='submit'
-				isLoading={loading}
 				form='restaurantAccountDetails'
 			/>
 
@@ -115,6 +116,7 @@ const RestaurantAccountDetails = () => {
 			<TextButton
 				text='Logout'
 				onClick={() => {
+					signOut(auth);
 					navigate("/login");
 				}}
 				className='text-danger-400 self-center'

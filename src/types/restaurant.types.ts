@@ -1,10 +1,15 @@
 export type TRestaurant = {
-	email: string;
-	password: string;
-	restaurant_name: string;
+	_id: string;
 	name: string;
-	confrim_password: string;
 	address: string;
+	location: {
+		lat: number;
+		lng: number;
+	};
+	email: string;
+	contact_person: string;
+	password: string;
+	confrim_password: string;
 };
 
 export type TCustomer = {

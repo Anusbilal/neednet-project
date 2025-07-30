@@ -1,12 +1,17 @@
 export type TRider = {
-	email: string;
+	_id: string;
 	name: string;
-	vehicle_number: number;
+	email: string;
 	phone: string;
+	vehicle_number: string;
 	vehicle_type: string;
-	password: string;
 	address: string;
+	location: {
+		lat: number;
+		lng: number;
+	};
+	payment_method: string;
+	payment_handle: string;
+	password: string;
 	confrim_password: string;
-	handle: string;
-	payment: string;
 };

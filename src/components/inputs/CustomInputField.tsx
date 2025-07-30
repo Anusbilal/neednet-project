@@ -1,4 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import React from "react";
+import { ErrorIcon } from "~/assets/svg";
 import { cn } from "~/helper/utils";
 
 type TProps = React.ComponentProps<"input"> & {
@@ -8,6 +10,7 @@ type TProps = React.ComponentProps<"input"> & {
 	postIcon?: React.FunctionComponent<React.SVGProps<SVGSVGElement>>;
 	onViewPassword?: () => void;
 	label?: string;
+	errorMessage?: string;
 };
 
 const CustomInputField = ({
@@ -18,10 +21,22 @@ const CustomInputField = ({
 	label,
 	containerClassName,
 	onViewPassword,
+	errorMessage,
+	disabled,
 	...props
 }: TProps) => {
+	const { data: loading } = useQuery({
+		queryKey: ["loading"],
+		initialData: false,
+		queryFn: () => false,
+	});
+
+	const isDisabled = disabled || loading;
+
 	return (
-		<div className={cn("gap-2 flex flex-col w-full ", containerClassName)}>
+		<div
+			className={cn("gap-2 flex flex-col w-full relative", containerClassName)}
+		>
 			{label && (
 				<label htmlFor={name} className='font-semibold text-sm'>
 					{label}
@@ -31,7 +46,7 @@ const CustomInputField = ({
 			<div
 				className={cn(
 					"px-4 gap-3 flex items-center border py-[13px] bg-white overflow-hidden border-border rounded-[4px] h-[50px] w-full",
-					props.disabled && "bg-transparent",
+					isDisabled && "bg-transparent",
 					className,
 				)}
 			>
@@ -56,6 +71,13 @@ const CustomInputField = ({
 					/>
 				)}
 			</div>
+
+			{errorMessage && (
+				<div className='flex items-center gap-1 absolute -bottom-5 text-xs text-danger-400'>
+					<ErrorIcon className='size-4 shrink-0' />
+					<span>{errorMessage}</span>
+				</div>
+			)}
 		</div>
 	);
 };

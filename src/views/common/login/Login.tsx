@@ -13,10 +13,9 @@ const Login = () => {
 		showPassword,
 		handleSubmit,
 		handleChange,
-		setUserData,
 		userData,
-		loading,
 		navigate,
+		fieldErrors,
 	} = useLogin();
 
 	return (
@@ -33,12 +32,13 @@ const Login = () => {
 					name='user_name'
 					preIcon={UserIcon}
 					label='Username'
-					placeholder='Your username'
+					placeholder='Your email'
 					containerClassName='mb-[30px]'
 					required
 					value={userData.user_name || ""}
-					onChange={handleChange(setUserData)}
-					disabled={loading}
+					onChange={handleChange}
+					errorMessage={fieldErrors?.user_name}
+					type='email'
 				/>
 
 				<CustomInputField
@@ -52,8 +52,8 @@ const Login = () => {
 					containerClassName='mb-4'
 					required
 					value={userData.password || ""}
-					onChange={handleChange(setUserData)}
-					disabled={loading}
+					onChange={handleChange}
+					errorMessage={fieldErrors?.password}
 				/>
 
 				<TextButton
@@ -65,7 +65,7 @@ const Login = () => {
 					type='button'
 				/>
 
-				<PrimaryButton text='Login' type='submit' isLoading={loading} />
+				<PrimaryButton text='Login' type='submit' />
 			</form>
 
 			<span className='text-sm inline-flex gap-1 text-center self-center'>

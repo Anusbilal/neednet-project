@@ -15,6 +15,8 @@ import {
 import useRiderAccountDetails from "./rider-account-details.hook";
 import { RIDER_PAYMENT_METHODS } from "~/constant/dummy.constant";
 import { cn } from "~/helper/utils";
+import { signOut } from "firebase/auth";
+import { auth } from "~/firebase";
 
 const RiderAccountDetails = () => {
 	const {
@@ -129,8 +131,8 @@ const RiderAccountDetails = () => {
 							<div className='flex items-center gap-2 max-w-full' key={index}>
 								<RadioInputField
 									label={item?.label}
-									checked={riderData?.payment === item?.value}
-									name='payment'
+									checked={riderData?.payment_method === item?.value}
+									name='payment_method'
 									value={item?.value}
 									required
 									onChange={handleChange(setRiderData)}
@@ -139,16 +141,16 @@ const RiderAccountDetails = () => {
 								<div
 									className={cn(
 										"overflow-hidden transition-all duration-300",
-										riderData?.payment === item.value
+										riderData?.payment_method === item.value
 											? "max-w-[200px] opacity-100"
 											: "max-w-0 opacity-0",
 									)}
 								>
 									<CustomInputField
-										name='handle'
+										name='payment_handle'
 										placeholder='Handle'
 										required
-										value={riderData.handle || ""}
+										value={riderData.payment_handle || ""}
 										onChange={handleChange(setRiderData)}
 										disabled={loading}
 										className='h-8'
@@ -161,12 +163,7 @@ const RiderAccountDetails = () => {
 				</div>
 			</form>
 
-			<PrimaryButton
-				text='Update'
-				type='submit'
-				isLoading={loading}
-				form='riderAccountDetails'
-			/>
+			<PrimaryButton text='Update' type='submit' form='riderAccountDetails' />
 
 			<span className='text-sm inline-flex gap-1 text-center self-center'>
 				Are you looking to{" "}
@@ -181,6 +178,7 @@ const RiderAccountDetails = () => {
 			<TextButton
 				text='Logout'
 				onClick={() => {
+					signOut(auth);
 					navigate("/login");
 				}}
 				className='text-danger-400 self-center'

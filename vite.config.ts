@@ -18,6 +18,7 @@ export default defineConfig({
 				enabled: true,
 			},
 			includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
+
 			manifest: {
 				name: "NeedNet",
 				short_name: "NeedNet",
@@ -47,6 +48,7 @@ export default defineConfig({
 						purpose: "maskable",
 					},
 				],
+				display_override: ["window-controls-overlay"],
 				start_url: "/",
 				display: "standalone",
 				background_color: "#fafafa",

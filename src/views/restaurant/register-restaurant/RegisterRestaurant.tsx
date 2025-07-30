@@ -9,6 +9,7 @@ import {
 } from "~/assets/svg";
 import {
 	CustomInputField,
+	CustomPlacesAutocomplete,
 	FormContainer,
 	PrimaryButton,
 	TextButton,
@@ -19,12 +20,12 @@ const RegisterRestaurant = () => {
 	const {
 		handleChange,
 		handleSubmit,
-		loading,
 		restaurantData,
-		setRestaurantData,
 		setShowPassword,
 		showPassword,
 		navigate,
+		fieldErrors,
+		handleSelectPlace,
 	} = useRestaurantRegistration();
 
 	return (
@@ -45,25 +46,24 @@ const RegisterRestaurant = () => {
 			>
 				<div className='flex flex-col gap-[30px] '>
 					<CustomInputField
-						name='restaurant_name'
+						name='name'
 						preIcon={RestaurantIcon}
 						label='Restaurant Name'
 						placeholder='Enter your restaurant name'
+						value={restaurantData.name || ""}
+						onChange={handleChange}
 						required
-						value={restaurantData.restaurant_name || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						errorMessage={fieldErrors?.name}
 					/>
 
-					<CustomInputField
-						name='address'
-						preIcon={LocationIcon}
+					<CustomPlacesAutocomplete
 						label='Restaurant Address'
 						placeholder='Enter your restaurant address'
 						required
-						value={restaurantData.address || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						errorMessage={fieldErrors?.address}
+						preIcon={LocationIcon}
+						onPlaceSelect={handleSelectPlace}
+						name='address'
 					/>
 
 					<CustomInputField
@@ -72,10 +72,10 @@ const RegisterRestaurant = () => {
 						preIcon={EmailIcon}
 						label='Email'
 						placeholder='Enter your email address'
-						required
 						value={restaurantData.email || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						onChange={handleChange}
+						required
+						errorMessage={fieldErrors?.email}
 					/>
 				</div>
 
@@ -83,14 +83,14 @@ const RegisterRestaurant = () => {
 
 				<div className='flex flex-col gap-[30px] '>
 					<CustomInputField
-						name='name'
+						name='contact_person'
 						preIcon={UserIcon}
 						label='Your Name'
 						placeholder='Enter your full name'
+						value={restaurantData.contact_person || ""}
+						onChange={handleChange}
 						required
-						value={restaurantData.name || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						errorMessage={fieldErrors?.contact_person}
 					/>
 
 					<CustomInputField
@@ -106,10 +106,10 @@ const RegisterRestaurant = () => {
 								password: !prev.password,
 							}))
 						}
-						required
 						value={restaurantData.password || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						onChange={handleChange}
+						required
+						errorMessage={fieldErrors?.password}
 					/>
 
 					<CustomInputField
@@ -125,20 +125,15 @@ const RegisterRestaurant = () => {
 								confirmPassword: !prev.confirmPassword,
 							}))
 						}
-						required
 						value={restaurantData.confrim_password || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						onChange={handleChange}
+						required
+						errorMessage={fieldErrors?.confrim_password}
 					/>
 				</div>
 			</form>
 
-			<PrimaryButton
-				text='Register'
-				type='submit'
-				isLoading={loading}
-				form='registerRestaurant'
-			/>
+			<PrimaryButton text='Register' type='submit' form='registerRestaurant' />
 
 			<span className='text-sm inline-flex gap-1 text-center self-center'>
 				Don’t have an account?{" "}

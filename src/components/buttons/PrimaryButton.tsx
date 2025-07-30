@@ -1,10 +1,10 @@
+import { useQuery } from "@tanstack/react-query";
 import { PropagateLoader } from "react-spinners";
 import { cn } from "~/helper/utils";
 
 type TProps = React.ComponentProps<"button"> & {
 	className?: string;
 	text: string;
-	isLoading?: boolean;
 	icon?: React.FunctionComponent<React.SVGProps<SVGSVGElement>>;
 	iconClassName?: string;
 };
@@ -12,11 +12,16 @@ type TProps = React.ComponentProps<"button"> & {
 const PrimaryButton = ({
 	text,
 	className,
-	isLoading,
 	icon: Icon,
 	iconClassName,
 	...props
 }: TProps) => {
+	const { data: loading } = useQuery({
+		queryKey: ["loading"],
+		initialData: false,
+		queryFn: () => false,
+	});
+
 	return (
 		<button
 			className={cn(
@@ -24,9 +29,9 @@ const PrimaryButton = ({
 				className,
 			)}
 			{...props}
-			disabled={isLoading || props?.disabled}
+			disabled={loading || props?.disabled}
 		>
-			{isLoading ? (
+			{loading ? (
 				<PropagateLoader color='#FFFFFF' size={22} className='mb-5' />
 			) : (
 				text
