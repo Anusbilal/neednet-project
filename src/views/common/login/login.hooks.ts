@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 import { validateWithZod } from "~/helper/error-handling";
 import { handleFirebaseError } from "~/helper/handleFirebaseError";
 import { useLoading } from "~/hooks";
-import { onSignIn } from "~/services/auth.service";
+import { signIn } from "~/services/auth.service";
 import type { TUser } from "~/types/auth.types";
 import { signInSchema } from "~/validation/auth.schema";
 
@@ -46,7 +46,7 @@ const useLogin = () => {
 	};
 
 	const signInUserMutation = useMutation({
-		mutationFn: onSignIn,
+		mutationFn: signIn,
 		onMutate: startLoading,
 		onSuccess: (data) => {
 			if (data) {

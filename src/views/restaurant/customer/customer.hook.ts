@@ -1,31 +1,40 @@
-import { useMemo, useState } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import type { DocumentData, QueryDocumentSnapshot } from "firebase/firestore";
+import { useState } from "react";
 import { useNavigate } from "react-router";
-import { CUSTOMER_DATA } from "~/constant/dummy.constant";
+import { useDebounce } from "~/hooks";
+import { searchCustomers } from "~/services/customer.service";
 
 const useRestaurantCustomer = () => {
 	const [search, setSearch] = useState("");
+	const debouceSearch = useDebounce(search);
 	const navigate = useNavigate();
 
-	const filteredCustomers = useMemo(() => {
-		if (!search.trim()) return [];
-
-		const normalizedSearch = search.toLowerCase().replace(/[^0-9a-z@.]/g, "");
-
-		return CUSTOMER_DATA.filter((customer) => {
-			const phone = customer.customer_phone?.replace(/[^0-9]/g, "") || "";
-			const email = customer.customer_email?.toLowerCase() || "";
-
-			const searchDigits = normalizedSearch.replace(/[^0-9]/g, "");
-
-			return phone.includes(searchDigits) || email.includes(normalizedSearch);
+	const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+		useInfiniteQuery({
+			queryKey: ["restaurant-customers", debouceSearch],
+			queryFn: ({
+				pageParam,
+			}: {
+				pageParam?: QueryDocumentSnapshot<DocumentData>;
+			}) => searchCustomers({ pageParam, input: debouceSearch }),
+			getNextPageParam: (lastPage) =>
+				lastPage.isLastPage ? undefined : lastPage.lastDoc,
+			initialPageParam: undefined,
+			enabled: !!debouceSearch,
 		});
-	}, [search]);
+
+	const isLoadingCustomers = isFetchingNextPage || isLoading;
 
 	return {
 		setSearch,
 		search,
-		filteredCustomers,
+		filteredCustomers: data?.pages.flatMap((page) => page.customers),
 		navigate,
+		isLoadingCustomers,
+		fetchNextPage,
+		hasNextPage,
+		isFetchingNextPage,
 	};
 };
 export default useRestaurantCustomer;

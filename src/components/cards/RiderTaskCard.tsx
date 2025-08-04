@@ -1,20 +1,31 @@
 import { Chevron, CustomerIcon, DeliveryIcon, ExpiryIcon } from "~/assets/svg";
-import type { RESTAURANT_HOME_DATA } from "~/constant/dummy.constant";
 import PrimaryButton from "../buttons/PrimaryButton";
 import { cn } from "~/helper/utils";
-import { FilterStatus } from "~/views/rider/my-task/my-task.hook";
+import type { TTask } from "~/types/tasks.types";
+import { format, formatDistanceToNow } from "date-fns";
+import { RIDER_FILTER_MAPPING } from "~/constant/dummy.constant";
+import { ExpiryTimer } from "..";
 
-type TProps = (typeof RESTAURANT_HOME_DATA)[number] & {
+type TProps = TTask & {
 	onClick?: () => void;
+	onClickStatusButton?: () => void;
 	isMyTask?: boolean;
 };
 
 const RiderTaskCard = ({
-	customer,
-	delivery,
-	expiry,
+	task_id,
+	customer_name,
+	items_count,
+	price,
+	pickup_time,
+	dropoff_time,
+	status,
+	customer_city,
+	created_at,
 	onClick,
 	isMyTask,
+	onClickStatusButton,
+	updated_at,
 }: TProps) => {
 	return (
 		<div
@@ -27,17 +38,18 @@ const RiderTaskCard = ({
 
 					<div className='flex flex-col gap-1 md:gap-2 text-sm font-normal'>
 						<span className='text-[20px] font-bold text-primary-400'>
-							{customer.name}
+							{customer_name}
 						</span>
-						<span>{customer.id}</span>
+						<span># {task_id}</span>
 						<span className=' font-medium text-text-300'>
-							Tracking # {customer.tracking_id}
+							Tracking # 11-13255-84255
 						</span>
 					</div>
 				</div>
 
 				<span className='font-semibold text-xs text-text-300 md:hidden block'>
-					{expiry.location} • {expiry.time_ago}
+					{customer_city} •{" "}
+					{formatDistanceToNow(new Date(created_at), { addSuffix: true })}
 				</span>
 			</div>
 
@@ -49,16 +61,20 @@ const RiderTaskCard = ({
 				<div className='flex flex-col gap-1 md:gap-2 text-sm font-normal'>
 					<span className='font-semibold text-primary-400'>Delivery</span>
 					<span>
-						{delivery.items} •{" "}
-						<span className='font-semibold'>{delivery.price}</span>
+						{items_count} Items •{" "}
+						<span className='font-semibold'>{price} USD</span>
 					</span>
 					<span>
 						Pickup:{" "}
-						<span className='font-semibold'>{delivery.pickup_time}</span>
+						<span className='font-semibold'>
+							{format(pickup_time, "d/M, h:mm a")}
+						</span>
 					</span>
 					<span>
 						Drop-off:{" "}
-						<span className='font-semibold'>{delivery.dropoff_time}</span>
+						<span className='font-semibold'>
+							{format(dropoff_time, "d/M, h:mm a")}
+						</span>
 					</span>
 				</div>
 			</div>
@@ -71,12 +87,13 @@ const RiderTaskCard = ({
 				<div className='flex flex-col gap-1 md:gap-2 text-sm font-normal w-full'>
 					<span className='font-semibold text-primary-400'>Expiry</span>
 					<span className='font-medium text-text-300 md:block hidden'>
-						{expiry.location} • {expiry.time_ago}
+						{customer_city} •{" "}
+						{formatDistanceToNow(new Date(created_at), { addSuffix: true })}
 					</span>
 
-					{expiry.status === "expired" ? (
+					{status === "expired" ? (
 						<PrimaryButton
-							text={expiry.status}
+							text={RIDER_FILTER_MAPPING[status]}
 							className={cn(
 								"h-[30px] md:h-6 w-full justify-center md:w-[130px] md:justify-between gap-[10px] px-3 capitalize rounded-[20px] text-xs text-background-100 bg-danger-400 hover:bg-danger-400/90",
 							)}
@@ -85,24 +102,36 @@ const RiderTaskCard = ({
 					) : (
 						<>
 							<span>
-								{isMyTask ? "Accepted at" : "Expiring in"}{" "}
+								{isMyTask
+									? `${RIDER_FILTER_MAPPING[status]} at`
+									: "Expiring in"}{" "}
 								<span className='font-semibold'>
-									{isMyTask ? "7:00 PM" : expiry.time_remaining}
+									{isMyTask ? (
+										format(updated_at, "h:mm a")
+									) : (
+										<ExpiryTimer date={created_at as string} />
+									)}
 								</span>
 							</span>
 
 							<PrimaryButton
-								text={isMyTask ? FilterStatus[expiry.status] : expiry.status}
+								text={RIDER_FILTER_MAPPING[status]}
 								className={cn(
-									"h-[30px] md:h-6 w-full justify-center md:w-[130px] md:justify-between gap-[10px] px-3 capitalize rounded-[20px] text-xs text-background-100 ",
-									expiry.status === "completed" &&
+									"h-[30px] md:h-6 w-full justify-center md:w-[130px] md:justify-between gap-[10px] px-3  rounded-[20px] text-xs text-background-100 ",
+									status === "pickup" &&
 										"bg-success-400 hover:bg-success-400/90",
-									expiry.status === "assigned" &&
+									status === "completed" &&
 										"bg-primary-400 hover:bg-primary-400/90",
-									expiry.status === "pickup" &&
+									status === "assigned" &&
 										"bg-warning-400 hover:bg-warning-400/90",
 								)}
 								icon={Chevron}
+								onClick={(e) => {
+									e.stopPropagation();
+									onClickStatusButton?.();
+								}}
+								isLoading={false}
+								disabled={status === "completed"}
 							/>
 						</>
 					)}

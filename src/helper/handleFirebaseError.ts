@@ -8,6 +8,9 @@ export const handleFirebaseError = (error: unknown): void => {
 		const message = firebaseErrorMap[err.code] || err.message;
 		toast.error(message);
 		console.log(`[Firebase Error] ${err.code}: ${err.message}`);
+	} else if (err instanceof Error) {
+		toast.error(err.message || "An unexpected error occurred.");
+		console.log("[Custom Error]", err.message);
 	} else {
 		toast.error("An unexpected error occurred.");
 		console.log("[Unknown Error]", error);
@@ -27,6 +30,8 @@ const firebaseErrorMap: Record<string, string> = {
 	"auth/popup-blocked": "Popup blocked by browser.",
 	"auth/operation-not-allowed": "This sign-in method is not enabled.",
 	"auth/invalid-credential": "Credential is invalid.",
+	"auth/invalid-action-code": "Invalid or expired reset link.",
+	"auth/requires-recent-login": "Please sign in again to proceed.",
 
 	// Firestore Errors
 	"permission-denied": "You don't have permission to do that.",

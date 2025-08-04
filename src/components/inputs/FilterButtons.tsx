@@ -1,3 +1,4 @@
+import { FILTER_MAPPING } from "~/constant/dummy.constant";
 import { PrimaryButton } from "..";
 import { cn } from "~/helper/utils";
 
@@ -13,8 +14,9 @@ const FilterButtons = ({ selectedFilter, handleFilter, data }: TProps) => {
 			{data.map((filter) => (
 				<PrimaryButton
 					key={filter}
-					text={filter}
+					text={FILTER_MAPPING[filter]}
 					onClick={() => handleFilter(filter)}
+					isLoading={false}
 					className={cn(
 						"py-[10px] px-4 h-7 md:h-10 max-w-fit md:min-w-[160px] text-xs border md:text-base rounded-[20px] w-auto transition duration-300",
 						selectedFilter === filter

@@ -61,6 +61,7 @@ const CustomInputField = ({
 							props.value &&
 							"text-xl font-bold tracking-wider",
 					)}
+					disabled={isDisabled}
 					{...props}
 				/>
 

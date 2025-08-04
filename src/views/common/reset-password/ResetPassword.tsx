@@ -3,7 +3,7 @@ import { CustomInputField, FormContainer, PrimaryButton } from "~/components";
 import useResetPassword from "./reset-password.hook";
 
 const ResetPassword = () => {
-	const { handleSubmit, loading, setEmail, email, navigate } =
+	const { handleSubmit, setEmail, email, navigate, fieldError, setFieldError } =
 		useResetPassword();
 
 	return (
@@ -31,11 +31,14 @@ const ResetPassword = () => {
 					placeholder='Enter email'
 					required
 					value={email || ""}
-					onChange={(e) => setEmail(e.target.value)}
-					disabled={loading}
+					onChange={(e) => {
+						setEmail(e.target.value);
+						setFieldError(null);
+					}}
+					errorMessage={fieldError || ""}
 				/>
 
-				<PrimaryButton text='Submit' type='submit' isLoading={loading} />
+				<PrimaryButton text='Submit' type='submit' />
 			</form>
 		</FormContainer>
 	);

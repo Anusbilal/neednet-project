@@ -8,12 +8,9 @@ import "@fontsource/urbanist/500.css";
 import "@fontsource/urbanist/600.css";
 import "@fontsource/urbanist/700.css";
 import "@fontsource/urbanist/800.css";
-import { Providers } from "./provider/Providers.tsx";
 
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
-		<Providers>
-			<App />
-		</Providers>
+		<App />
 	</StrictMode>,
 );

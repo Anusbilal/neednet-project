@@ -85,8 +85,10 @@ const RegisterRider = () => {
 						label='Address'
 						placeholder='Enter your address'
 						required
-						onPlaceSelect={handleSelectPlace}
 						errorMessage={fieldErrors?.address}
+						onPlaceSelect={handleSelectPlace}
+						value={riderData.address || ""}
+						onChange={handleChange}
 					/>
 				</div>
 
@@ -137,7 +139,7 @@ const RegisterRider = () => {
 					/>
 
 					<CustomInputField
-						name='confrim_password'
+						name='confirm_password'
 						type={showPassword.confirmPassword ? "text" : "password"}
 						preIcon={PasswordIcon}
 						label='Confirm Password'
@@ -150,9 +152,9 @@ const RegisterRider = () => {
 							}))
 						}
 						required
-						value={riderData.confrim_password || ""}
+						value={riderData.confirm_password || ""}
 						onChange={handleChange}
-						errorMessage={fieldErrors?.confrim_password}
+						errorMessage={fieldErrors?.confirm_password}
 					/>
 				</div>
 			</form>

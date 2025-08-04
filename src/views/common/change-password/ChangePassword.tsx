@@ -8,10 +8,9 @@ const ChangePassword = () => {
 		showPassword,
 		handleChangePassword,
 		handleChange,
-		setChangePasswordData,
 		changePasswordData,
-		loading,
 		navigate,
+		fieldErrors,
 	} = useChangePassword();
 
 	return (
@@ -49,8 +48,8 @@ const ChangePassword = () => {
 					}
 					required
 					value={changePasswordData.password || ""}
-					onChange={handleChange(setChangePasswordData)}
-					disabled={loading}
+					onChange={handleChange}
+					errorMessage={fieldErrors?.password}
 				/>
 
 				<CustomInputField
@@ -68,8 +67,8 @@ const ChangePassword = () => {
 					}
 					required
 					value={changePasswordData.new_password || ""}
-					onChange={handleChange(setChangePasswordData)}
-					disabled={loading}
+					onChange={handleChange}
+					errorMessage={fieldErrors?.new_password}
 				/>
 				<CustomInputField
 					name='confirm_password'
@@ -86,14 +85,13 @@ const ChangePassword = () => {
 					}
 					required
 					value={changePasswordData.confirm_password || ""}
-					onChange={handleChange(setChangePasswordData)}
-					disabled={loading}
+					onChange={handleChange}
+					errorMessage={fieldErrors?.confirm_password}
 				/>
 
 				<PrimaryButton
 					text='Change'
 					type='submit'
-					isLoading={loading}
 					className='mt-[10px] md:mt-0'
 				/>
 			</form>

@@ -4,8 +4,14 @@ import CustomInputField from "./CustomInputField";
 import { useDebounce } from "~/hooks";
 import { ScaleLoader } from "react-spinners";
 import { CheckIcon } from "~/assets/svg";
+import { COLORS } from "~/constant/color";
 
-export type TSelectPlace = { address: string; lat: number; lng: number };
+export type TSelectPlace = {
+	address: string;
+	lat: number;
+	lng: number;
+	city?: string;
+};
 
 type TProps = React.ComponentProps<"input"> & {
 	className?: string;
@@ -26,13 +32,15 @@ function GooglePlacesAutocomplete({
 	errorMessage,
 	name,
 	onPlaceSelect,
+	disabled,
+	value,
+	onChange,
 	...props
 }: TProps) {
-	const [input, setInput] = useState("");
 	const [select, setSelect] =
 		useState<google.maps.places.AutocompleteSuggestion>();
 
-	const debounceSearch = useDebounce(input);
+	const debounceSearch = useDebounce(value);
 	const [suggestions, setSuggestions] = useState<
 		google.maps.places.AutocompleteSuggestion[]
 	>([]);
@@ -94,32 +102,37 @@ function GooglePlacesAutocomplete({
 	const handleSelect = async (
 		suggestion: google.maps.places.AutocompleteSuggestion,
 	) => {
-		const place = suggestion?.placePrediction?.toPlace();
+		try {
+			const place = suggestion?.placePrediction?.toPlace();
 
-		await place?.fetchFields({
-			fields: ["formattedAddress", "location"],
-		});
+			await place?.fetchFields({
+				fields: ["formattedAddress", "location", "displayName"],
+			});
 
-		setSelect(suggestion);
+			setSelect(suggestion);
 
-		const address = place?.formattedAddress;
+			const address = place?.formattedAddress;
 
-		setInput(address ?? "");
+			const data = {
+				address: address ?? "",
+				lat: place?.location?.lat() ?? 0,
+				lng: place?.location?.lng() ?? 0,
+				city: place?.displayName ?? "",
+			};
 
-		const data = {
-			address: address ?? "",
-			lat: place?.location?.lat() ?? 0,
-			lng: place?.location?.lng() ?? 0,
-		};
-
-		onPlaceSelect(data);
-		setSuggestions([]);
-		refreshToken();
+			onPlaceSelect(data);
+			setSuggestions([]);
+			refreshToken();
+		} catch (error) {
+			console.log(error);
+		} finally {
+			setLoading(false);
+		}
 	};
 
 	useEffect(() => {
 		if (debounceSearch) {
-			fetchSuggestions(debounceSearch);
+			fetchSuggestions(debounceSearch as string);
 		}
 	}, [debounceSearch]);
 
@@ -149,37 +162,45 @@ function GooglePlacesAutocomplete({
 				className={className}
 				errorMessage={errorMessage}
 				name={name}
-				value={input}
+				value={value}
 				onFocus={() => setIsOpen(true)}
 				onChange={(e) => {
 					setLoading(true);
-					setInput(e.target.value);
+					onChange?.(e);
 				}}
+				disabled={disabled}
+				autoComplete='new-password'
 			/>
 
-			{isOpen && input.length > 0 && (
+			{!disabled && isOpen && (value as string)?.length > 0 && (
 				<div className='absolute top-[105%] z-10 w-full max-h-[200px] overflow-y-auto rounded-[4px] border border-border bg-white p-2  flex flex-col gap-2'>
 					{loading ? (
-						<ScaleLoader color='#0064d2' className='self-center' />
+						<ScaleLoader color={COLORS.primary400} className='self-center' />
 					) : suggestions && suggestions.length > 0 ? (
 						suggestions.map((item, index) => (
 							<button
 								key={index}
-								className='flex items-center justify-between w-full cursor-pointer hover:bg-neutral-100 px-2 py-1 rounded'
-								onClick={() => handleSelect(item)}
+								className='flex items-center justify-between gap-1 w-full cursor-pointer hover:bg-neutral-100 px-2 py-1 rounded'
+								onClick={() => {
+									setLoading(true);
+									handleSelect(item);
+								}}
+								type='button'
 							>
 								<span className='text-sm text-start'>
 									{item?.placePrediction?.text?.text}
 								</span>
 
 								{item?.placePrediction?.placeId ===
-									select?.placePrediction?.placeId && <CheckIcon />}
+									select?.placePrediction?.placeId && (
+									<CheckIcon className='self-start' />
+								)}
 							</button>
 						))
 					) : (
 						<span className='text-sm text-center'>
 							No options found for{" "}
-							<span className='font-semibold'>“{input}”</span>
+							<span className='font-semibold'>“{value}”</span>
 						</span>
 					)}
 				</div>

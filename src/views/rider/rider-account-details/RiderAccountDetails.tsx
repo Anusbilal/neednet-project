@@ -7,6 +7,7 @@ import {
 } from "~/assets/svg";
 import {
 	CustomInputField,
+	CustomPlacesAutocomplete,
 	FormContainer,
 	PrimaryButton,
 	RadioInputField,
@@ -22,10 +23,11 @@ const RiderAccountDetails = () => {
 	const {
 		handleChange,
 		handleSubmit,
-		loading,
 		riderData,
-		setRiderData,
+		fieldErrors,
+		handleSelectPlace,
 		navigate,
+		isButtonDisabled,
 	} = useRiderAccountDetails();
 
 	return (
@@ -55,10 +57,10 @@ const RiderAccountDetails = () => {
 						preIcon={UserIcon}
 						label='Your Name'
 						placeholder='Enter your full name'
-						required
 						value={riderData.name || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						required
+						errorMessage={fieldErrors?.name}
 					/>
 
 					<CustomInputField
@@ -66,10 +68,10 @@ const RiderAccountDetails = () => {
 						preIcon={CarIcon}
 						label='Vehicle Number'
 						placeholder='Enter your vehicle number'
-						required
 						value={riderData.vehicle_number || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						required
+						errorMessage={fieldErrors?.vehicle_number}
 						type='number'
 					/>
 					<CustomInputField
@@ -77,25 +79,26 @@ const RiderAccountDetails = () => {
 						preIcon={CarIcon}
 						label='Vehicle Type'
 						placeholder='Enter your vehicle type'
-						required
 						value={riderData.vehicle_type || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						required
+						errorMessage={fieldErrors?.vehicle_type}
 					/>
 				</div>
 
 				<div className='w-px bg-border h-[173px] self-center hidden md:block' />
 
 				<div className='flex flex-col gap-[30px] '>
-					<CustomInputField
+					<CustomPlacesAutocomplete
 						name='address'
 						preIcon={LocationIcon}
 						label='Address'
 						placeholder='Enter your address'
 						required
+						errorMessage={fieldErrors?.address}
+						onPlaceSelect={handleSelectPlace}
 						value={riderData.address || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
 					/>
 
 					<CustomInputField
@@ -104,10 +107,10 @@ const RiderAccountDetails = () => {
 						preIcon={EmailIcon}
 						label='Email'
 						placeholder='Enter your email address'
-						required
 						value={riderData.email || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						required
+						errorMessage={fieldErrors?.email}
 					/>
 
 					<CustomInputField
@@ -115,10 +118,10 @@ const RiderAccountDetails = () => {
 						preIcon={CallIcon}
 						label='Phone'
 						placeholder='Enter your phone'
-						required
 						value={riderData.phone || ""}
-						onChange={handleChange(setRiderData)}
-						disabled={loading}
+						onChange={handleChange}
+						required
+						errorMessage={fieldErrors?.phone}
 						type='number'
 					/>
 				</div>
@@ -134,13 +137,13 @@ const RiderAccountDetails = () => {
 									checked={riderData?.payment_method === item?.value}
 									name='payment_method'
 									value={item?.value}
+									onChange={handleChange}
 									required
-									onChange={handleChange(setRiderData)}
 								/>
 
 								<div
 									className={cn(
-										"overflow-hidden transition-all duration-300",
+										" transition-all duration-300",
 										riderData?.payment_method === item.value
 											? "max-w-[200px] opacity-100"
 											: "max-w-0 opacity-0",
@@ -149,12 +152,11 @@ const RiderAccountDetails = () => {
 									<CustomInputField
 										name='payment_handle'
 										placeholder='Handle'
-										required
 										value={riderData.payment_handle || ""}
-										onChange={handleChange(setRiderData)}
-										disabled={loading}
+										onChange={handleChange}
+										required
+										errorMessage={fieldErrors?.payment_handle}
 										className='h-8'
-										containerClassName='min-w-0'
 									/>
 								</div>
 							</div>
@@ -163,7 +165,12 @@ const RiderAccountDetails = () => {
 				</div>
 			</form>
 
-			<PrimaryButton text='Update' type='submit' form='riderAccountDetails' />
+			<PrimaryButton
+				text='Update'
+				type='submit'
+				form='riderAccountDetails'
+				disabled={isButtonDisabled}
+			/>
 
 			<span className='text-sm inline-flex gap-1 text-center self-center'>
 				Are you looking to{" "}

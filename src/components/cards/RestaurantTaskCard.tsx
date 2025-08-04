@@ -5,19 +5,39 @@ import {
 	ExpiryIcon,
 	PrinterIcon,
 } from "~/assets/svg";
-import type { RESTAURANT_HOME_DATA } from "~/constant/dummy.constant";
 import PrimaryButton from "../buttons/PrimaryButton";
 import { cn } from "~/helper/utils";
+import type { TTask } from "~/types/tasks.types";
+import { format, formatDistanceToNow } from "date-fns";
+import ExpiryTimer from "../timer/ExpiryTimer";
+import { useQuery } from "@tanstack/react-query";
+import { getRiderByID } from "~/services/rider.service";
+import { FILTER_MAPPING } from "~/constant/dummy.constant";
 
-type TProps = (typeof RESTAURANT_HOME_DATA)[number] & {
+type TProps = TTask & {
 	onClick?: () => void;
+	handlePrintReceipt?: () => void;
 };
 const RestaurantTaskCard = ({
-	customer,
-	delivery,
-	expiry,
+	task_id,
+	customer_name,
+	items_count,
+	price,
+	pickup_time,
+	dropoff_time,
+	status,
+	customer_city,
+	created_at,
 	onClick,
+	assigned_to,
+	handlePrintReceipt,
 }: TProps) => {
+	const { data } = useQuery({
+		queryKey: [`rider/${assigned_to}`, assigned_to],
+		queryFn: () => getRiderByID(assigned_to),
+		enabled: !!assigned_to,
+	});
+
 	return (
 		<div
 			onClick={onClick}
@@ -29,17 +49,18 @@ const RestaurantTaskCard = ({
 
 					<div className='flex flex-col gap-1 md:gap-2 text-sm font-normal'>
 						<span className='text-[20px] font-bold text-primary-400'>
-							{customer.name}
+							{customer_name}
 						</span>
-						<span>{customer.id}</span>
+						<span># {task_id}</span>
 						<span className=' font-medium text-text-300'>
-							Tracking # {customer.tracking_id}
+							Tracking # 11-13255-84255
 						</span>
 					</div>
 				</div>
 
 				<span className='font-semibold text-xs text-text-300 md:hidden block'>
-					{expiry.location} • {expiry.time_ago}
+					{customer_city} •{" "}
+					{formatDistanceToNow(new Date(created_at), { addSuffix: true })}
 				</span>
 			</div>
 
@@ -51,16 +72,20 @@ const RestaurantTaskCard = ({
 				<div className='flex flex-col gap-1 md:gap-2 text-sm font-normal'>
 					<span className='font-semibold text-primary-400'>Delivery</span>
 					<span>
-						{delivery.items} •{" "}
-						<span className='font-semibold'>{delivery.price}</span>
+						{items_count} Items •{" "}
+						<span className='font-semibold'>{price} USD</span>
 					</span>
 					<span>
 						Pickup:{" "}
-						<span className='font-semibold'>{delivery.pickup_time}</span>
+						<span className='font-semibold'>
+							{format(pickup_time, "d/M, h:mm a")}
+						</span>
 					</span>
 					<span>
 						Drop-off:{" "}
-						<span className='font-semibold'>{delivery.dropoff_time}</span>
+						<span className='font-semibold'>
+							{format(dropoff_time, "d/M, h:mm a")}
+						</span>
 					</span>
 				</div>
 			</div>
@@ -73,17 +98,17 @@ const RestaurantTaskCard = ({
 				<div className='flex flex-col gap-1 md:gap-2 text-sm font-normal'>
 					<span className='font-semibold text-primary-400'>Expiry</span>
 					<span className='font-medium text-text-300 md:block hidden'>
-						{expiry.location} • {expiry.time_ago}
+						{customer_city} •{" "}
+						{formatDistanceToNow(new Date(created_at), { addSuffix: true })}
 					</span>
 
-					{expiry.time_remaining ? (
+					{status === "pending" ? (
 						<span>
-							Expiring in{" "}
-							<span className='font-semibold'>{expiry.time_remaining}</span>
+							Expiring in <ExpiryTimer date={created_at as string} />
 						</span>
-					) : expiry.status === "expired" ? (
+					) : status === "expired" ? (
 						<PrimaryButton
-							text={expiry.status}
+							text={status}
 							className={cn(
 								"h-[30px] md:h-6 w-[130px] justify-between gap-[10px] px-3 capitalize rounded-[20px] text-xs text-background-100 bg-danger-400 hover:bg-danger-400/90",
 							)}
@@ -92,21 +117,22 @@ const RestaurantTaskCard = ({
 					) : (
 						<>
 							<span className='font-semibold'>
-								James Ford{" "}
+								{data?.name}{" "}
 								<span className='text-text-300 text-xs'>(Assigned)</span>
 							</span>
 
 							<PrimaryButton
-								text={expiry.status}
+								text={FILTER_MAPPING[status]}
 								className={cn(
 									"h-[30px] md:h-6 w-[130px] justify-between gap-[10px] px-3 capitalize rounded-[20px] text-xs text-background-100 ",
-									expiry.status === "completed" &&
+									status === "completed" &&
 										"bg-success-400 hover:bg-success-400/90",
-									expiry.status === "assigned" &&
+									status === "assigned" &&
 										"bg-primary-400 hover:bg-primary-400/90",
-									expiry.status === "pickup" &&
+									status === "pickup" &&
 										"bg-warning-400 hover:bg-warning-400/90",
 								)}
+								isLoading={false}
 								icon={Chevron}
 							/>
 						</>
@@ -114,7 +140,15 @@ const RestaurantTaskCard = ({
 				</div>
 			</div>
 
-			<PrinterIcon className='size-8 absolute bottom-3 right-2 md:right-3' />
+			<PrinterIcon
+				className='size-8 absolute bottom-3 right-2 md:right-3'
+				onClick={(e) => {
+					e.stopPropagation();
+					if (handlePrintReceipt) {
+						handlePrintReceipt();
+					}
+				}}
+			/>
 		</div>
 	);
 };

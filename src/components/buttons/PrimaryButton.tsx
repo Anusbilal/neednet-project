@@ -7,6 +7,7 @@ type TProps = React.ComponentProps<"button"> & {
 	text: string;
 	icon?: React.FunctionComponent<React.SVGProps<SVGSVGElement>>;
 	iconClassName?: string;
+	isLoading?: boolean;
 };
 
 const PrimaryButton = ({
@@ -14,6 +15,7 @@ const PrimaryButton = ({
 	className,
 	icon: Icon,
 	iconClassName,
+	isLoading = true,
 	...props
 }: TProps) => {
 	const { data: loading } = useQuery({
@@ -29,9 +31,9 @@ const PrimaryButton = ({
 				className,
 			)}
 			{...props}
-			disabled={loading || props?.disabled}
+			disabled={(isLoading && loading) || props?.disabled}
 		>
-			{loading ? (
+			{isLoading && loading ? (
 				<PropagateLoader color='#FFFFFF' size={22} className='mb-5' />
 			) : (
 				text

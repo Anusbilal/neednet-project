@@ -1,30 +1,22 @@
 import { CustomerUserIcon, EditPencilIcon } from "~/assets/svg";
 import PrimaryButton from "../buttons/PrimaryButton";
-import type { TCustomer } from "~/types/restaurant.types";
+import type { TCustomer } from "~/types/customer.types";
 
 type TProps = TCustomer & {
 	onClick?: () => void;
 };
 
-const CustomerCard = ({
-	onClick,
-	customer_name,
-	customer_email,
-	customer_address,
-	customer_phone,
-}: TProps) => {
+const CustomerCard = ({ onClick, name, phone, email, address }: TProps) => {
 	return (
 		<div className='bg-white border flex justify-between border-border min-h-[173px] rounded-[8px] py-7 px-5 gap-[10px]'>
 			<div className='flex gap-5'>
 				<CustomerUserIcon className='shrink-0' />
 
 				<div className='flex flex-col gap-2 text-sm font-normal max-w-[164px] '>
-					<span className='font-semibold text-primary-400'>
-						{customer_name}
-					</span>
-					<span className='font-medium'>{customer_phone}</span>
-					<span className='font-medium'>{customer_email}</span>
-					<span className='font-medium'>{customer_address}</span>
+					<span className='font-semibold text-primary-400'>{name}</span>
+					<span className='font-medium'>{phone}</span>
+					<span className='font-medium'>{email}</span>
+					<span className='font-medium'>{address}</span>
 					<div
 						className='flex items-center gap-2 cursor-pointer'
 						onClick={onClick}

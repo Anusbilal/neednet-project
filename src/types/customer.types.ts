@@ -1,4 +1,5 @@
 export type TCustomer = {
+	id: string;
 	name: string;
 	phone: string;
 	email: string;
@@ -8,6 +9,7 @@ export type TCustomer = {
 		lng: number;
 	};
 	apt_suite_building: string;
-	created_at: Date;
-	updated_at: Date;
+	created_at: Date | string;
+	updated_at: Date | string;
+	city: string;
 };

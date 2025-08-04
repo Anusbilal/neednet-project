@@ -63,6 +63,8 @@ const RegisterRestaurant = () => {
 						errorMessage={fieldErrors?.address}
 						preIcon={LocationIcon}
 						onPlaceSelect={handleSelectPlace}
+						value={restaurantData.address || ""}
+						onChange={handleChange}
 						name='address'
 					/>
 
@@ -113,7 +115,7 @@ const RegisterRestaurant = () => {
 					/>
 
 					<CustomInputField
-						name='confrim_password'
+						name='confirm_password'
 						type={showPassword.confirmPassword ? "text" : "password"}
 						preIcon={PasswordIcon}
 						label='Confirm Password'
@@ -125,10 +127,10 @@ const RegisterRestaurant = () => {
 								confirmPassword: !prev.confirmPassword,
 							}))
 						}
-						value={restaurantData.confrim_password || ""}
+						value={restaurantData.confirm_password || ""}
 						onChange={handleChange}
 						required
-						errorMessage={fieldErrors?.confrim_password}
+						errorMessage={fieldErrors?.confirm_password}
 					/>
 				</div>
 			</form>

@@ -6,7 +6,7 @@ import type { TSelectPlace } from "~/components/inputs/CustomPlacesAutocomplete"
 import { validateWithZod } from "~/helper/error-handling";
 import { handleFirebaseError } from "~/helper/handleFirebaseError";
 import { useLoading } from "~/hooks";
-import { createRider } from "~/services/rider.service";
+import { addRider } from "~/services/rider.service";
 import type { TRider } from "~/types/rider.types";
 import { createRiderSchema } from "~/validation/rider.schema";
 
@@ -51,7 +51,7 @@ const useRiderRegistration = () => {
 	};
 
 	const createRiderMutation = useMutation({
-		mutationFn: createRider,
+		mutationFn: addRider,
 		onMutate: startLoading,
 		onSuccess: (data) => {
 			if (data) {

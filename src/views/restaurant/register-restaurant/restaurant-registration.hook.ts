@@ -6,7 +6,7 @@ import type { TSelectPlace } from "~/components/inputs/CustomPlacesAutocomplete"
 import { validateWithZod } from "~/helper/error-handling";
 import { handleFirebaseError } from "~/helper/handleFirebaseError";
 import { useLoading } from "~/hooks";
-import { createRestaurant } from "~/services/restaurant.service";
+import { addRestaurant } from "~/services/restaurant.service";
 import type { TRestaurant } from "~/types/restaurant.types";
 import { createRestaurantSchema } from "~/validation/restaurant.schema";
 
@@ -55,7 +55,7 @@ const useRestaurantRegistration = () => {
 	};
 
 	const createRestaurantMutation = useMutation({
-		mutationFn: createRestaurant,
+		mutationFn: addRestaurant,
 		onMutate: startLoading,
 		onSuccess: (data) => {
 			if (data) {

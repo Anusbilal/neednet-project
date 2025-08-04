@@ -1,10 +1,13 @@
 import { DirectionIcon } from "~/assets/svg";
+import { cn } from "~/helper/utils";
 
 type TProps = {
 	preIcon?: React.FunctionComponent<React.SVGProps<SVGSVGElement>>;
 	label: string;
 	onClickDirection?: () => void;
 	text: string;
+	classNameText?: string;
+	className?: string;
 };
 
 const RiderTaskDetailsCard = ({
@@ -12,15 +15,17 @@ const RiderTaskDetailsCard = ({
 	label,
 	onClickDirection,
 	text,
+	className,
+	classNameText,
 }: TProps) => {
 	return (
-		<div className='flex flex-col w-full'>
-			<div className='flex items-center justify-between gap-2'>
-				<span className='font-semibold text-sm'>{label}</span>
+		<div className='flex flex-col w-full '>
+			<div className={cn("flex items-center justify-between gap-2", className)}>
+				<span className='font-semibold text-sm  '>{label}</span>
 
 				{onClickDirection && (
 					<button
-						className='flex items-center gap-1'
+						className='flex items-center gap-1 cursor-pointer'
 						onClick={onClickDirection}
 					>
 						<DirectionIcon />
@@ -33,7 +38,9 @@ const RiderTaskDetailsCard = ({
 			<div className='gap-3 flex items-center py-[13px] overflow-hidden  h-[50px] '>
 				{PreIcon && <PreIcon className='size-6' />}
 
-				<span className='font-normal text-sm'>{text}</span>
+				<span className={cn("font-normal text-sm  ", classNameText)}>
+					{text}
+				</span>
 			</div>
 		</div>
 	);

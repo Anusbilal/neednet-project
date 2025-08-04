@@ -6,6 +6,7 @@ import {
 } from "~/assets/svg";
 import {
 	CustomInputField,
+	CustomPlacesAutocomplete,
 	FormContainer,
 	PrimaryButton,
 	TextButton,
@@ -18,10 +19,11 @@ const RestaurantAccountDetails = () => {
 	const {
 		handleChange,
 		handleSubmit,
-		loading,
+		handleSelectPlace,
+		fieldErrors,
 		restaurantData,
-		setRestaurantData,
 		navigate,
+		isButtonDisabled,
 	} = useRestaurantAccountDetails();
 
 	return (
@@ -53,19 +55,20 @@ const RestaurantAccountDetails = () => {
 						placeholder='Enter your restaurant name'
 						required
 						value={restaurantData.name || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.name}
 					/>
 
-					<CustomInputField
-						name='address'
-						preIcon={LocationIcon}
+					<CustomPlacesAutocomplete
 						label='Restaurant Address'
 						placeholder='Enter your restaurant address'
 						required
+						errorMessage={fieldErrors?.address}
+						preIcon={LocationIcon}
+						onPlaceSelect={handleSelectPlace}
 						value={restaurantData.address || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						onChange={handleChange}
+						name='address'
 					/>
 				</div>
 
@@ -73,14 +76,14 @@ const RestaurantAccountDetails = () => {
 
 				<div className='flex flex-col gap-[30px] '>
 					<CustomInputField
-						name='name'
+						name='contact_person'
 						preIcon={UserIcon}
 						label='Your Name'
 						placeholder='Enter your full name'
 						required
-						value={restaurantData.name || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						value={restaurantData.contact_person || ""}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.contact_person}
 					/>
 
 					<CustomInputField
@@ -91,8 +94,8 @@ const RestaurantAccountDetails = () => {
 						placeholder='Enter your email address'
 						required
 						value={restaurantData.email || ""}
-						onChange={handleChange(setRestaurantData)}
-						disabled={loading}
+						onChange={handleChange}
+						errorMessage={fieldErrors?.email}
 					/>
 				</div>
 			</form>
@@ -101,6 +104,7 @@ const RestaurantAccountDetails = () => {
 				text='Update'
 				type='submit'
 				form='restaurantAccountDetails'
+				disabled={isButtonDisabled}
 			/>
 
 			<span className='text-sm inline-flex gap-1 text-center self-center'>

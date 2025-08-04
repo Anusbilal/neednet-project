@@ -1,34 +1,49 @@
-import { useMemo, useState } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import type { DocumentData, QueryDocumentSnapshot } from "firebase/firestore";
+import { useState } from "react";
 import { useNavigate } from "react-router";
-import { RESTAURANT_HOME_DATA } from "~/constant/dummy.constant";
+import { auth } from "~/firebase";
+import { useLoading } from "~/hooks";
+import { getTasks } from "~/services/task.service";
 
 const useRestaurantHistory = () => {
-	const [selectedFilter, setSelectedFilter] = useState("All");
+	const [selectedFilter, setSelectedFilter] = useState("all");
+	const { startPageLoading, stopPageLoading } = useLoading();
 	const navigate = useNavigate();
-	const filteredData = useMemo(() => {
-		const filterMap: Record<string, string> = {
-			All: "all",
-			Assigned: "assigned",
-			Completed: "completed",
-			"Picked-up": "pickup",
-		};
 
-		const normalizedFilter = filterMap[selectedFilter] || "all";
+	const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+		useInfiniteQuery({
+			queryKey: ["restaurant-history/tasks", selectedFilter],
+			queryFn: ({
+				pageParam,
+			}: {
+				pageParam?: QueryDocumentSnapshot<DocumentData>;
+			}) =>
+				getTasks({
+					pageParam,
+					status: selectedFilter !== "all" ? selectedFilter : undefined,
+					fetchHistory: true,
+					restaurant_id: auth.currentUser?.uid,
+				}),
+			getNextPageParam: (lastPage) =>
+				lastPage.isLastPage ? undefined : lastPage.lastDoc,
+			initialPageParam: undefined,
+		});
 
-		let result = RESTAURANT_HOME_DATA;
-
-		if (normalizedFilter !== "all") {
-			result = result.filter((item) => item.expiry.status === normalizedFilter);
-		}
-
-		return result;
-	}, [selectedFilter]);
+	if (isLoading) {
+		startPageLoading();
+	} else {
+		stopPageLoading();
+	}
 
 	return {
 		selectedFilter,
 		setSelectedFilter,
-		filteredData,
+		filteredData: data?.pages.flatMap((page) => page.tasks),
 		navigate,
+		fetchNextPage,
+		hasNextPage,
+		isFetchingNextPage,
 	};
 };
 export default useRestaurantHistory;

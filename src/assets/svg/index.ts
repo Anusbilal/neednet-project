@@ -36,3 +36,4 @@ export { default as PhoneIcon } from "./PhoneIcon.svg?react";
 export { default as ImageCrossIcon } from "./ImageCrossIcon.svg?react";
 export { default as ErrorIcon } from "./ErrorIcon.svg?react";
 export { default as CheckIcon } from "./CheckIcon.svg?react";
+export { default as LogoMobile } from "./LogoMobile.svg?react";

@@ -1,42 +1,90 @@
-import { useMemo, useState } from "react";
+import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import type { DocumentData, QueryDocumentSnapshot } from "firebase/firestore";
+import { useState } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
-import { RESTAURANT_HOME_DATA } from "~/constant/dummy.constant";
-
-export const filterMap: Record<string, string> = {
-	All: "all",
-	Assigned: "assigned",
-	Completed: "completed",
-	"Picked-up": "pickup",
-};
-export const FilterStatus: Record<string, string> = {
-	All: "all",
-	assigned: "Completed",
-	completed: "Mark Delivered",
-	pickup: "Mark Picked up",
-	expired: "Expired",
-	accepting: "Accepting",
-};
+import { STATUS_MAPPING } from "~/constant/dummy.constant";
+import { auth } from "~/firebase";
+import { handleFirebaseError } from "~/helper/handleFirebaseError";
+import { useLoading } from "~/hooks";
+import { getTasks, updateTask } from "~/services/task.service";
+import type { TTask } from "~/types/tasks.types";
 
 const useMyTask = () => {
-	const [selectedFilter, setSelectedFilter] = useState("All");
+	const [selectedFilter, setSelectedFilter] = useState("all");
+	const { startPageLoading, stopPageLoading } = useLoading();
 	const navigate = useNavigate();
-	const filteredData = useMemo(() => {
-		const normalizedFilter = filterMap[selectedFilter] || "all";
 
-		let result = RESTAURANT_HOME_DATA;
+	const {
+		data,
+		fetchNextPage,
+		hasNextPage,
+		isFetchingNextPage,
+		isLoading,
+		refetch,
+	} = useInfiniteQuery({
+		queryKey: ["rider/my-tasks", selectedFilter],
+		queryFn: ({
+			pageParam,
+		}: {
+			pageParam?: QueryDocumentSnapshot<DocumentData>;
+		}) =>
+			getTasks({
+				pageParam,
+				status: selectedFilter !== "all" ? selectedFilter : undefined,
+				assigned_to: auth?.currentUser?.uid,
+			}),
+		getNextPageParam: (lastPage) =>
+			lastPage.isLastPage ? undefined : lastPage.lastDoc,
+		initialPageParam: undefined,
+	});
 
-		if (normalizedFilter !== "all") {
-			result = result.filter((item) => item.expiry.status === normalizedFilter);
+	const handleUpdateTask = (taskData: TTask) => {
+		if (
+			taskData &&
+			taskData?.status === "pickup" &&
+			taskData.delivered_to === "Leave at the door"
+		) {
+			toast.error("Please upload delivery proof.");
+			navigate("/rider/task-details", {
+				state: taskData,
+			});
+			return;
 		}
 
-		return result;
-	}, [selectedFilter]);
+		updateTaskMutation.mutate({
+			id: taskData.id,
+			status: STATUS_MAPPING[taskData.status!],
+			delivery_proof_url: taskData?.delivery_proof_url,
+		});
+	};
+
+	const updateTaskMutation = useMutation({
+		mutationFn: updateTask,
+		onSuccess: (data) => {
+			if (data) {
+				refetch();
+				toast.success("Task status updated succesfully.");
+			}
+		},
+		onError: handleFirebaseError,
+	});
+
+	if (isLoading || updateTaskMutation?.isPending) {
+		startPageLoading();
+	} else {
+		stopPageLoading();
+	}
 
 	return {
 		selectedFilter,
 		setSelectedFilter,
-		filteredData,
+		filteredData: data?.pages.flatMap((page) => page.tasks),
 		navigate,
+		fetchNextPage,
+		hasNextPage,
+		isFetchingNextPage,
+		handleUpdateTask,
 	};
 };
 export default useMyTask;

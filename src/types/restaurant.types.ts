@@ -9,7 +9,7 @@ export type TRestaurant = {
 	email: string;
 	contact_person: string;
 	password: string;
-	confrim_password: string;
+	confirm_password: string;
 };
 
 export type TCustomer = {

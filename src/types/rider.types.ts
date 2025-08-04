@@ -13,5 +13,5 @@ export type TRider = {
 	payment_method: string;
 	payment_handle: string;
 	password: string;
-	confrim_password: string;
+	confirm_password: string;
 };

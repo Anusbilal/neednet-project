@@ -16,6 +16,7 @@ const ImagePicker = ({
 	label,
 	containerClassName,
 	placeholder,
+	disabled,
 	image,
 	handleReset,
 	...props
@@ -32,18 +33,25 @@ const ImagePicker = ({
 	return (
 		<div className={cn("gap-3 flex flex-col w-full ", containerClassName)}>
 			{label && (
-				<label htmlFor={name} className='font-semibold text-sm cursor-pointer'>
+				<label
+					htmlFor={name}
+					className={cn(
+						"font-semibold text-sm cursor-pointer w-fit",
+						disabled && "cursor-not-allowed",
+					)}
+				>
 					{label}
 				</label>
 			)}
 
 			<div
 				className={cn(
-					"rounded-[4px] overflow-hidden cursor-pointer relative",
+					"rounded-[4px] overflow-hidden cursor-pointer  relative",
 					image
 						? "size-20 "
-						: "flex items-center justify-center text-center border-[0.5px] border-dashed py-[15px] bg-background-100  border-text-300  h-10 w-full",
+						: "flex items-center justify-center text-center border-[0.5px] border-dashed py-[15px] bg-background-100   border-text-300  h-10 w-full",
 					className,
+					disabled && "cursor-not-allowed",
 				)}
 				onClick={handleClick}
 			>
@@ -55,6 +63,7 @@ const ImagePicker = ({
 					type='file'
 					accept='image/png, image/jpeg'
 					ref={fileInputRef}
+					disabled={disabled}
 				/>
 
 				{image && (
