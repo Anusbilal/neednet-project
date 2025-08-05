@@ -64,7 +64,7 @@ const ImagePicker = ({
 					type='file'
 					accept='image/png, image/jpeg'
 					ref={fileInputRef}
-					disabled={disabled}
+					disabled={isLoading || disabled}
 				/>
 
 				{image && (
