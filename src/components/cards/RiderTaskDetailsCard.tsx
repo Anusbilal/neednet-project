@@ -36,7 +36,7 @@ const RiderTaskDetailsCard = ({
 				)}
 			</div>
 			<div className='gap-3 flex items-center py-[13px] overflow-hidden  h-[50px] '>
-				{PreIcon && <PreIcon className='size-6' />}
+				{PreIcon && <PreIcon className='size-6 shrink-0' />}
 
 				<span className={cn("font-normal text-sm  ", classNameText)}>
 					{text}

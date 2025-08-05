@@ -15,6 +15,7 @@ export const FILTER_MAPPING: Record<string, string> = {
 	completed: "Completed",
 	pickup: "Picked-up",
 	expired: "Expired",
+	cancelled: "Cancelled",
 };
 export const RIDER_FILTER_MAPPING: Record<string, string> = {
 	All: "all",

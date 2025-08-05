@@ -36,6 +36,7 @@ const Task = () => {
 		handleSelectPlace,
 		isSubmitDisabled,
 		state,
+		handleCancelTask,
 	} = useRestaurantTask();
 
 	return (
@@ -55,24 +56,30 @@ const Task = () => {
 					</span>{" "}
 					{!isCreate && (
 						<span className='font-medium text-text-400 hidden md:inline '>
-							{taskData?.status === "pending"
-								? `Expiring in ${(
-										<ExpiryTimer date={taskData?.created_at as string} />
-								  )}`
-								: `${FILTER_MAPPING[taskData?.status || ""]} at 
-					${taskData.updated_at ? format(taskData.updated_at, "h:mm a") : "N/A"} `}
+							{taskData?.status === "pending" ? (
+								<>
+									Expiring in{" "}
+									<ExpiryTimer date={taskData?.created_at as string} />
+								</>
+							) : (
+								`${FILTER_MAPPING[taskData?.status || ""]} at 
+					${taskData.updated_at ? format(taskData.updated_at, "h:mm a") : "N/A"}`
+							)}
 						</span>
 					)}
 				</span>
 
 				{!isCreate && (
 					<div className='font-medium -mt-2 text-base  flex md:hidden'>
-						{taskData?.status === "pending"
-							? `Expiring in ${(
-									<ExpiryTimer date={taskData?.created_at as string} />
-							  )}`
-							: `${FILTER_MAPPING[taskData?.status || ""]} at 
-					${taskData.updated_at ? format(taskData.updated_at, "h:mm a") : "N/A"} `}
+						{taskData?.status === "pending" ? (
+							<>
+								Expiring in{" "}
+								<ExpiryTimer date={taskData?.created_at as string} />
+							</>
+						) : (
+							`${FILTER_MAPPING[taskData?.status || ""]} at 
+					${taskData.updated_at ? format(taskData.updated_at, "h:mm a") : "N/A"}`
+						)}
 					</div>
 				)}
 			</div>
@@ -275,7 +282,13 @@ const Task = () => {
 			</form>
 
 			<PrimaryButton
-				text={isCreate ? "Post a Task" : "Update Task"}
+				text={
+					isCreate
+						? "Post a Task"
+						: taskData?.status === "expired"
+						? "Restore Task"
+						: "Update Task"
+				}
 				type='submit'
 				form={isCreate ? "task-create" : "task-update"}
 				disabled={isSubmitDisabled}
@@ -284,15 +297,16 @@ const Task = () => {
 				)}
 			/>
 
-			{!isCreate && (
-				<TextButton
-					text='Cancel Task'
-					onClick={() => {
-						navigate("/restaurant/home");
-					}}
-					className='text-danger-400 self-center'
-				/>
-			)}
+			{!taskData?.assigned_to &&
+				taskData?.status === "pending" &&
+				!isCreate && (
+					<TextButton
+						text='Cancel Task'
+						onClick={handleCancelTask}
+						type='button'
+						className='text-danger-400 self-center'
+					/>
+				)}
 		</FormContainer>
 	);
 };

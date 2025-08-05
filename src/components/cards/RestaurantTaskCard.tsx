@@ -6,7 +6,7 @@ import {
 	PrinterIcon,
 } from "~/assets/svg";
 import PrimaryButton from "../buttons/PrimaryButton";
-import { cn } from "~/helper/utils";
+import { cn, customLocale } from "~/helper/utils";
 import type { TTask } from "~/types/tasks.types";
 import { format, formatDistanceToNow } from "date-fns";
 import ExpiryTimer from "../timer/ExpiryTimer";
@@ -31,6 +31,7 @@ const RestaurantTaskCard = ({
 	onClick,
 	assigned_to,
 	handlePrintReceipt,
+	tracking_id,
 }: TProps) => {
 	const { data } = useQuery({
 		queryKey: [`rider/${assigned_to}`, assigned_to],
@@ -53,14 +54,17 @@ const RestaurantTaskCard = ({
 						</span>
 						<span># {task_id}</span>
 						<span className=' font-medium text-text-300'>
-							Tracking # 11-13255-84255
+							Tracking # {tracking_id}
 						</span>
 					</div>
 				</div>
 
 				<span className='font-semibold text-xs text-text-300 md:hidden block'>
 					{customer_city} •{" "}
-					{formatDistanceToNow(new Date(created_at), { addSuffix: true })}
+					{formatDistanceToNow(new Date(created_at), {
+						addSuffix: true,
+						locale: customLocale,
+					})}
 				</span>
 			</div>
 
@@ -99,7 +103,10 @@ const RestaurantTaskCard = ({
 					<span className='font-semibold text-primary-400'>Expiry</span>
 					<span className='font-medium text-text-300 md:block hidden'>
 						{customer_city} •{" "}
-						{formatDistanceToNow(new Date(created_at), { addSuffix: true })}
+						{formatDistanceToNow(new Date(created_at), {
+							addSuffix: true,
+							locale: customLocale,
+						})}
 					</span>
 
 					{status === "pending" ? (
@@ -116,10 +123,12 @@ const RestaurantTaskCard = ({
 						/>
 					) : (
 						<>
-							<span className='font-semibold'>
-								{data?.name}{" "}
-								<span className='text-text-300 text-xs'>(Assigned)</span>
-							</span>
+							{status !== "cancelled" && (
+								<span className='font-semibold'>
+									{data?.name}{" "}
+									<span className='text-text-300 text-xs'>(Assigned)</span>
+								</span>
+							)}
 
 							<PrimaryButton
 								text={FILTER_MAPPING[status]}

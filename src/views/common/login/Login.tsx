@@ -31,7 +31,7 @@ const Login = () => {
 				<CustomInputField
 					name='user_name'
 					preIcon={UserIcon}
-					label='Username'
+					label='Email'
 					placeholder='Your email'
 					containerClassName='mb-[30px]'
 					required

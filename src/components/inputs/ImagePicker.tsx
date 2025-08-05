@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { ImageCrossIcon } from "~/assets/svg";
 import { cn, previewImage } from "~/helper/utils";
 
@@ -22,6 +22,7 @@ const ImagePicker = ({
 	...props
 }: TProps) => {
 	const fileInputRef = useRef<HTMLInputElement>(null);
+	const [isLoading, setIsLoading] = useState(true);
 
 	const handleClick = () => {
 		if (fileInputRef.current) {
@@ -67,14 +68,26 @@ const ImagePicker = ({
 				/>
 
 				{image && (
-					<img
-						src={previewImage(image)}
-						className='w-full h-full object-cover'
-						alt={name}
-					/>
+					<>
+						{isLoading && (
+							<div className='absolute inset-0 flex items-center justify-center bg-gray-100'>
+								<div className='w-8 h-8 border-2 border-primary-400 border-t-transparent rounded-full animate-spin' />
+							</div>
+						)}
+						<img
+							src={previewImage(image)}
+							alt={name}
+							className={cn(
+								"w-full h-full object-cover ",
+								isLoading ? "invisible" : "visible",
+							)}
+							onLoad={() => setIsLoading(false)}
+							onError={() => setIsLoading(false)}
+						/>
+					</>
 				)}
 
-				{image && (
+				{!isLoading && image && (
 					<ImageCrossIcon
 						className='absolute top-0.5 right-0.5'
 						onClick={(e) => {

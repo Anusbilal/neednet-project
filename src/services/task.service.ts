@@ -62,10 +62,13 @@ export const addOrUpdateTask = async (data: Partial<TTask>) => {
 
 	if (data?.id) {
 		const ref = doc(db, "tasks", data.id);
+
 		await setDoc(
 			ref,
 			{
 				...data,
+				created_at: data?.status === "expired" ? timestamp : data?.created_at,
+				status: data?.status === "expired" ? "pending" : data?.status,
 				updated_at: timestamp,
 			},
 			{ merge: true },

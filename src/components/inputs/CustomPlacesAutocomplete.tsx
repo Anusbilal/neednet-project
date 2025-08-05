@@ -5,6 +5,7 @@ import { useDebounce } from "~/hooks";
 import { ScaleLoader } from "react-spinners";
 import { CheckIcon } from "~/assets/svg";
 import { COLORS } from "~/constant/color";
+import { getCityName } from "~/helper/utils";
 
 export type TSelectPlace = {
 	address: string;
@@ -106,10 +107,12 @@ function GooglePlacesAutocomplete({
 			const place = suggestion?.placePrediction?.toPlace();
 
 			await place?.fetchFields({
-				fields: ["formattedAddress", "location", "displayName"],
+				fields: ["formattedAddress", "location", "addressComponents"],
 			});
 
 			setSelect(suggestion);
+
+			const city = getCityName(place?.addressComponents);
 
 			const address = place?.formattedAddress;
 
@@ -117,7 +120,7 @@ function GooglePlacesAutocomplete({
 				address: address ?? "",
 				lat: place?.location?.lat() ?? 0,
 				lng: place?.location?.lng() ?? 0,
-				city: place?.displayName ?? "",
+				city: city,
 			};
 
 			onPlaceSelect(data);

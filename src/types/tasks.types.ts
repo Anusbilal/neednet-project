@@ -27,6 +27,7 @@ export type TTask = {
 	updated_at: Date | string;
 	assigned_to: string;
 	customer_id: string;
+	tracking_id: string;
 };
 
 export type TGetTask = {

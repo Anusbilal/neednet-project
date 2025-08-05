@@ -36,7 +36,9 @@ const ExpiryTimer = ({ date, className }: TProps) => {
 				className,
 			)}
 		>
-			{minutes > 0 ? `${minutes}m` : `${seconds.toString().padStart(2, "0")}s`}
+			{minutes > 0
+				? `${minutes}m ${seconds.toString().padStart(2, "0")}s`
+				: `${seconds.toString().padStart(2, "0")}s`}
 		</span>
 	);
 };

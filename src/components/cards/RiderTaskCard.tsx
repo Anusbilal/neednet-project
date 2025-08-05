@@ -1,6 +1,6 @@
 import { Chevron, CustomerIcon, DeliveryIcon, ExpiryIcon } from "~/assets/svg";
 import PrimaryButton from "../buttons/PrimaryButton";
-import { cn } from "~/helper/utils";
+import { cn, customLocale } from "~/helper/utils";
 import type { TTask } from "~/types/tasks.types";
 import { format, formatDistanceToNow } from "date-fns";
 import { RIDER_FILTER_MAPPING } from "~/constant/dummy.constant";
@@ -26,6 +26,7 @@ const RiderTaskCard = ({
 	isMyTask,
 	onClickStatusButton,
 	updated_at,
+	tracking_id,
 }: TProps) => {
 	return (
 		<div
@@ -42,14 +43,17 @@ const RiderTaskCard = ({
 						</span>
 						<span># {task_id}</span>
 						<span className=' font-medium text-text-300'>
-							Tracking # 11-13255-84255
+							Tracking # {tracking_id}
 						</span>
 					</div>
 				</div>
 
 				<span className='font-semibold text-xs text-text-300 md:hidden block'>
 					{customer_city} •{" "}
-					{formatDistanceToNow(new Date(created_at), { addSuffix: true })}
+					{formatDistanceToNow(new Date(created_at), {
+						addSuffix: true,
+						locale: customLocale,
+					})}
 				</span>
 			</div>
 
@@ -88,7 +92,10 @@ const RiderTaskCard = ({
 					<span className='font-semibold text-primary-400'>Expiry</span>
 					<span className='font-medium text-text-300 md:block hidden'>
 						{customer_city} •{" "}
-						{formatDistanceToNow(new Date(created_at), { addSuffix: true })}
+						{formatDistanceToNow(new Date(created_at), {
+							addSuffix: true,
+							locale: customLocale,
+						})}
 					</span>
 
 					{status === "expired" ? (

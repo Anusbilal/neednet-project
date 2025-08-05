@@ -5,9 +5,9 @@ import { useLocation, useNavigate } from "react-router";
 import type { TSelectPlace } from "~/components/inputs/CustomPlacesAutocomplete";
 import { validateWithZod } from "~/helper/error-handling";
 import { handleFirebaseError } from "~/helper/handleFirebaseError";
-import { generateTaskId } from "~/helper/utils";
+import { generateTaskId, generateTrackingId } from "~/helper/utils";
 import { useLoading } from "~/hooks";
-import { addOrUpdateTask } from "~/services/task.service";
+import { addOrUpdateTask, updateTask } from "~/services/task.service";
 import type { TTask } from "~/types/tasks.types";
 import { createTaskSchema } from "~/validation/task.schema";
 
@@ -15,6 +15,7 @@ const useRestaurantTask = () => {
 	const [taskData, setTaskData] = useState<Partial<TTask>>({
 		task_id: generateTaskId(),
 		status: "pending",
+		tracking_id: generateTrackingId(),
 	});
 	const navigate = useNavigate();
 	const { pathname, state } = useLocation();
@@ -30,6 +31,7 @@ const useRestaurantTask = () => {
 				...state,
 				task_id: state.task_id ?? prev.task_id,
 				status: state.status ?? prev.status,
+				tracking_id: state.tracking_id ?? prev.tracking_id,
 			}));
 		}
 	}, [state]);
@@ -57,9 +59,9 @@ const useRestaurantTask = () => {
 
 			const payload: Partial<TTask> = {
 				...taskData,
-				price: Number(taskData.price),
-				tip: Number(taskData.tip),
-				items_count: Number(taskData.items_count),
+				price: Number(taskData.price || 0),
+				tip: Number(taskData.tip || 0),
+				items_count: Number(taskData.items_count || 0),
 				pickup_time: new Date(taskData.pickup_time as Date).toISOString(),
 				dropoff_time: new Date(taskData.dropoff_time as Date).toISOString(),
 			};
@@ -106,6 +108,26 @@ const useRestaurantTask = () => {
 		}
 	};
 
+	const handleCancelTask = () => {
+		updateTaskMutation.mutate({
+			id: taskData.id,
+			status: "cancelled",
+		});
+	};
+
+	const updateTaskMutation = useMutation({
+		mutationFn: updateTask,
+		onMutate: startLoading,
+		onSuccess: (data) => {
+			if (data) {
+				navigate("restaurant/home");
+				toast.success("Task cancelled succesfully.");
+			}
+		},
+		onError: handleFirebaseError,
+		onSettled: stopLoading,
+	});
+
 	const isSubmitDisabled =
 		!isCreate && taskData.status !== "pending" && taskData.status !== "expired";
 
@@ -120,6 +142,7 @@ const useRestaurantTask = () => {
 		handleSelectPlace,
 		isSubmitDisabled,
 		state,
+		handleCancelTask,
 	};
 };
 export default useRestaurantTask;

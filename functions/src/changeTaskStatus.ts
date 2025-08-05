@@ -6,14 +6,12 @@ export const changeTaskStatus = onSchedule("every 1 minutes", async () => {
 
 	const snapshot = await db
 		.collection("tasks")
-		.where("created_at", ">=", fiveMinutesAgo)
-		.orderBy("created_at", "desc")
+		.where("created_at", "<=", fiveMinutesAgo)
 		.where("status", "==", "pending")
+		.orderBy("created_at", "desc")
 		.get();
 
-	if (snapshot.empty) {
-		return;
-	}
+	if (snapshot.empty) return;
 
 	const batch = db.batch();
 	snapshot.docs.forEach((doc) => {
