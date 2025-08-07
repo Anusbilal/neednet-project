@@ -80,7 +80,7 @@ const useRestaurantTask = () => {
 		onSuccess: (data) => {
 			if (data) {
 				setTaskData({});
-				navigate(-1);
+				navigate("/restaurant/home");
 				toast.success(`Task ${isCreate ? "created" : "updated"} successfully`);
 			}
 		},
@@ -120,7 +120,7 @@ const useRestaurantTask = () => {
 		onMutate: startLoading,
 		onSuccess: (data) => {
 			if (data) {
-				navigate("restaurant/home");
+				navigate("/restaurant/home");
 				toast.success("Task cancelled succesfully.");
 			}
 		},

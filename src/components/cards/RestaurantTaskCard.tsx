@@ -140,6 +140,7 @@ const RestaurantTaskCard = ({
 										"bg-primary-400 hover:bg-primary-400/90",
 									status === "pickup" &&
 										"bg-warning-400 hover:bg-warning-400/90",
+									status === "cancelled" && "bg-text-300 hover:bg-text-300/90",
 								)}
 								isLoading={false}
 								icon={Chevron}

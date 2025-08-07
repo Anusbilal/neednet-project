@@ -5,7 +5,10 @@ import { addMinutes, isAfter } from "date-fns";
 export const createTaskSchema = z
 	.object({
 		task_id: z.string().min(1, ERROR_MESSAGES.taskIdRequired),
-		customer_name: z.string().min(1, ERROR_MESSAGES.customerNameRequired),
+		customer_name: z
+			.string()
+			.min(1, ERROR_MESSAGES.customerNameRequired)
+			.regex(/^[^\d]*$/, { message: ERROR_MESSAGES.nameNoNumber }),
 		customer_phone: z
 			.string({ error: ERROR_MESSAGES.customerPhoneRequired })
 			.min(11, ERROR_MESSAGES.phoneLeast),

@@ -50,7 +50,7 @@ const ImagePicker = ({
 					"rounded-[4px] overflow-hidden cursor-pointer  relative",
 					image
 						? "size-20 "
-						: "flex items-center justify-center text-center border-[0.5px] border-dashed py-[15px] bg-background-100   border-text-300  h-10 w-full",
+						: "flex items-center justify-center text-center py-[15px] bg-background-100 long-dash    h-10 w-full",
 					className,
 					disabled && "cursor-not-allowed",
 				)}
@@ -64,7 +64,7 @@ const ImagePicker = ({
 					type='file'
 					accept='image/png, image/jpeg'
 					ref={fileInputRef}
-					disabled={isLoading || disabled}
+					disabled={(image && isLoading) || disabled}
 				/>
 
 				{image && (

@@ -39,7 +39,7 @@ const ReceiptPdfGenerator = forwardRef<PDFGeneratorHandle, TProps>(
 						},
 						jsPDF: {
 							unit: "px",
-							format: [400, 1000],
+							format: [400, 1300],
 							orientation: "portrait",
 							hotfixes: ["px_scaling"],
 							compress: true,
@@ -72,6 +72,7 @@ const ReceiptPdfGenerator = forwardRef<PDFGeneratorHandle, TProps>(
 							label='Restaurant Name'
 							text={taskData?.customer_name || "N/A"}
 							preIcon={RestaurantIcon}
+							isRecipt
 							className='mb-3'
 							classNameText='mb-4'
 						/>
@@ -80,6 +81,7 @@ const ReceiptPdfGenerator = forwardRef<PDFGeneratorHandle, TProps>(
 							label='Pickup Address'
 							text={taskData.customer_address ?? "N/A"}
 							preIcon={LocationIcon}
+							isRecipt
 							className='mb-3'
 							classNameText='mb-4'
 						/>
@@ -92,6 +94,7 @@ const ReceiptPdfGenerator = forwardRef<PDFGeneratorHandle, TProps>(
 									: "N/A"
 							}
 							preIcon={DateIcon}
+							isRecipt
 							className='mb-3'
 							classNameText='mb-4'
 						/>
@@ -99,6 +102,7 @@ const ReceiptPdfGenerator = forwardRef<PDFGeneratorHandle, TProps>(
 							label='Items'
 							text={String(taskData.items_count) || "0"}
 							preIcon={ItemIcon}
+							isRecipt
 							className='mb-3'
 							classNameText='mb-4'
 						/>
@@ -109,6 +113,7 @@ const ReceiptPdfGenerator = forwardRef<PDFGeneratorHandle, TProps>(
 							label='Instruction'
 							text={taskData.instruction || "N/A"}
 							preIcon={InfoIcon}
+							isRecipt
 							className='mb-3'
 							classNameText='mb-4'
 						/>
@@ -116,6 +121,7 @@ const ReceiptPdfGenerator = forwardRef<PDFGeneratorHandle, TProps>(
 							label='Drop-off Address'
 							text={taskData.customer_address || "N/A"}
 							preIcon={BuildingIcon}
+							isRecipt
 							className='mb-3'
 							classNameText='mb-4'
 						/>
@@ -128,6 +134,7 @@ const ReceiptPdfGenerator = forwardRef<PDFGeneratorHandle, TProps>(
 									: "N/A"
 							}
 							preIcon={DateIcon}
+							isRecipt
 							className='mb-3'
 							classNameText='mb-4'
 						/>
@@ -137,6 +144,7 @@ const ReceiptPdfGenerator = forwardRef<PDFGeneratorHandle, TProps>(
 								label='Price'
 								text={String(taskData.price) || "0"}
 								preIcon={DollarIcon}
+								isRecipt
 								className='mb-3'
 								classNameText='mb-4'
 							/>

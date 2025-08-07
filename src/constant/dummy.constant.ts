@@ -19,11 +19,20 @@ export const FILTER_MAPPING: Record<string, string> = {
 };
 export const RIDER_FILTER_MAPPING: Record<string, string> = {
 	All: "all",
-	assigned: "Mark Picked up",
+	assigned: "Mark Picked Up",
 	completed: "Completed",
 	pickup: "Mark Delivered",
 	expired: "Expired",
-	pending: "Accepting",
+	pending: "Accept",
+};
+
+export const RIDER_CURRENT_STATUS: Record<string, string> = {
+	All: "all",
+	assigned: "Accepted",
+	completed: "Delivered",
+	pickup: "Picked Up",
+	expired: "Expired",
+	pending: "Accept",
 };
 
 export const STATUS_MAPPING: Record<string, string> = {

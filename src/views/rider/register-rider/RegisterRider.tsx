@@ -66,7 +66,6 @@ const RegisterRider = () => {
 						value={riderData.vehicle_number || ""}
 						onChange={handleChange}
 						errorMessage={fieldErrors?.vehicle_number}
-						type='number'
 					/>
 					<CustomInputField
 						name='vehicle_type'

@@ -37,4 +37,5 @@ export const ERROR_MESSAGES = {
 	instructionRequired: "Instruction is required.",
 	cityRequired: "City is required.",
 	deliveredToRequired: "Please select alteast one option.",
+	nameNoNumber: "Name must not contain any numbers.",
 };

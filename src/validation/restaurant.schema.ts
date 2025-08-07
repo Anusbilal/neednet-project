@@ -5,7 +5,8 @@ export const createRestaurantSchema = z
 	.object({
 		name: z
 			.string({ error: ERROR_MESSAGES.name })
-			.min(4, ERROR_MESSAGES.nameLeast),
+			.min(4, ERROR_MESSAGES.nameLeast)
+			.regex(/^[^\d]*$/, { message: ERROR_MESSAGES.nameNoNumber }),
 		address: z.string({ error: ERROR_MESSAGES.address }),
 		location: z.object(
 			{
@@ -33,7 +34,8 @@ export const createRestaurantSchema = z
 export const updateRestaurantSchema = z.object({
 	name: z
 		.string({ error: ERROR_MESSAGES.name })
-		.min(4, ERROR_MESSAGES.nameLeast),
+		.min(4, ERROR_MESSAGES.nameLeast)
+		.regex(/^[^\d]*$/, { message: ERROR_MESSAGES.nameNoNumber }),
 	address: z.string({ error: ERROR_MESSAGES.address }),
 	location: z.object(
 		{

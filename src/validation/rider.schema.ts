@@ -5,12 +5,15 @@ export const createRiderSchema = z
 	.object({
 		name: z
 			.string({ error: ERROR_MESSAGES.name })
-			.min(4, ERROR_MESSAGES.nameLeast),
+			.min(4, ERROR_MESSAGES.nameLeast)
+			.regex(/^[^\d]*$/, { message: ERROR_MESSAGES.nameNoNumber }),
 		address: z.string({ error: ERROR_MESSAGES.address }),
-		vehicle_number: z.string({ error: ERROR_MESSAGES.vehicleNumber }),
+		vehicle_number: z
+			.string({ error: ERROR_MESSAGES.vehicleNumber })
+			.regex(/^[a-zA-Z0-9-]+$/, {
+				message: "It must be alphanumeric and hyphens only.",
+			}),
 		vehicle_type: z.string({ error: ERROR_MESSAGES.vehicleType }),
-		// payment_method: z.string({ error: ERROR_MESSAGES.paymentMethod }),
-		// payment_handle: z.string({ error: ERROR_MESSAGES.paymentHandle }),
 		location: z.object(
 			{
 				lat: z.number(),
@@ -39,7 +42,8 @@ export const createRiderSchema = z
 export const updateRiderSchema = z.object({
 	name: z
 		.string({ error: ERROR_MESSAGES.name })
-		.min(4, ERROR_MESSAGES.nameLeast),
+		.min(4, ERROR_MESSAGES.nameLeast)
+		.regex(/^[^\d]*$/, { message: ERROR_MESSAGES.nameNoNumber }),
 	address: z.string().min(1, ERROR_MESSAGES.address),
 	vehicle_number: z.string().min(1, ERROR_MESSAGES.vehicleNumber),
 	vehicle_type: z.string().min(1, ERROR_MESSAGES.vehicleType),

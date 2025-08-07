@@ -8,6 +8,7 @@ type TProps = {
 	text: string;
 	classNameText?: string;
 	className?: string;
+	isRecipt?: boolean;
 };
 
 const RiderTaskDetailsCard = ({
@@ -17,6 +18,7 @@ const RiderTaskDetailsCard = ({
 	text,
 	className,
 	classNameText,
+	isRecipt,
 }: TProps) => {
 	return (
 		<div className='flex flex-col w-full '>
@@ -35,8 +37,17 @@ const RiderTaskDetailsCard = ({
 					</button>
 				)}
 			</div>
-			<div className='gap-3 flex items-center py-[13px] overflow-hidden  h-[50px] '>
-				{PreIcon && <PreIcon className='size-6 shrink-0' />}
+			<div
+				className={cn(
+					"gap-3 flex items-center py-[13px] overflow-hidden",
+					isRecipt ? "h-[50px]" : "min-h-[50px]",
+				)}
+			>
+				{PreIcon && (
+					<PreIcon
+						className={cn("size-6 shrink-0 ", !isRecipt && "self-start")}
+					/>
+				)}
 
 				<span className={cn("font-normal text-sm  ", classNameText)}>
 					{text}

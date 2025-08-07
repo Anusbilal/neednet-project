@@ -3,7 +3,10 @@ import PrimaryButton from "../buttons/PrimaryButton";
 import { cn, customLocale } from "~/helper/utils";
 import type { TTask } from "~/types/tasks.types";
 import { format, formatDistanceToNow } from "date-fns";
-import { RIDER_FILTER_MAPPING } from "~/constant/dummy.constant";
+import {
+	RIDER_CURRENT_STATUS,
+	RIDER_FILTER_MAPPING,
+} from "~/constant/dummy.constant";
 import { ExpiryTimer } from "..";
 
 type TProps = TTask & {
@@ -110,7 +113,7 @@ const RiderTaskCard = ({
 						<>
 							<span>
 								{isMyTask
-									? `${RIDER_FILTER_MAPPING[status]} at`
+									? `${RIDER_CURRENT_STATUS[status]} at`
 									: "Expiring in"}{" "}
 								<span className='font-semibold'>
 									{isMyTask ? (

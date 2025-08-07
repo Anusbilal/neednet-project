@@ -72,7 +72,6 @@ const RiderAccountDetails = () => {
 						onChange={handleChange}
 						required
 						errorMessage={fieldErrors?.vehicle_number}
-						type='number'
 					/>
 					<CustomInputField
 						name='vehicle_type'

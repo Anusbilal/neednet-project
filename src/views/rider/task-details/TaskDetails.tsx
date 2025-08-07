@@ -16,7 +16,10 @@ import {
 	RestaurantIcon,
 } from "~/assets/svg";
 import { cn } from "~/helper/utils";
-import { RIDER_FILTER_MAPPING } from "~/constant/dummy.constant";
+import {
+	RIDER_CURRENT_STATUS,
+	RIDER_FILTER_MAPPING,
+} from "~/constant/dummy.constant";
 import { format } from "date-fns";
 
 const TaskDetails = () => {
@@ -54,7 +57,7 @@ const TaskDetails = () => {
 						{taskData?.task_id} <span className='hidden md:inline'>•</span>
 					</span>{" "}
 					<span className='font-medium text-text-400 hidden md:inline'>
-						{RIDER_FILTER_MAPPING[taskData?.status || state?.status]} at{" "}
+						{RIDER_CURRENT_STATUS[taskData?.status || state?.status]} at{" "}
 						{taskData.updated_at
 							? format(taskData.updated_at || state?.updated_at, "h:mm a")
 							: "N/A"}
@@ -62,7 +65,7 @@ const TaskDetails = () => {
 				</span>
 
 				<div className='font-medium -mt-2  text-sm text-text-400 inline md:hidden'>
-					{RIDER_FILTER_MAPPING[taskData?.status || state?.status]} at{" "}
+					{RIDER_CURRENT_STATUS[taskData?.status || state?.status]} at{" "}
 					{taskData.updated_at
 						? format(taskData.updated_at || state?.updated_at, "h:mm a")
 						: "N/A"}
