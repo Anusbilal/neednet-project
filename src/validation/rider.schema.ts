@@ -10,7 +10,7 @@ export const createRiderSchema = z
 		address: z.string({ error: ERROR_MESSAGES.address }),
 		vehicle_number: z
 			.string({ error: ERROR_MESSAGES.vehicleNumber })
-			.regex(/^[a-zA-Z0-9-]+$/, {
+			.regex(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9-]+$/, {
 				message: "It must be alphanumeric and hyphens only.",
 			}),
 		vehicle_type: z.string({ error: ERROR_MESSAGES.vehicleType }),
