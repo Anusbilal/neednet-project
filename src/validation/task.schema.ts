@@ -12,7 +12,7 @@ export const createTaskSchema = z
 		customer_phone: z
 			.string({ error: ERROR_MESSAGES.customerPhoneRequired })
 			.min(10, ERROR_MESSAGES.phoneLeast),
-		customer_email: z.email(ERROR_MESSAGES.email).optional(),
+		customer_email: z.email(ERROR_MESSAGES.email).optional().or(z.literal("")),
 		customer_address: z.string().min(1, ERROR_MESSAGES.customerAddressRequired),
 		customer_locations: z.object(
 			{
