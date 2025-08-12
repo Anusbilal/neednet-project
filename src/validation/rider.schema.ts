@@ -11,7 +11,7 @@ export const createRiderSchema = z
 		vehicle_number: z
 			.string({ error: ERROR_MESSAGES.vehicleNumber })
 			.regex(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9-]+$/, {
-				message: "It must be alphanumeric and hyphens only.",
+				message: ERROR_MESSAGES.invalidVNFormat,
 			}),
 		vehicle_type: z.string({ error: ERROR_MESSAGES.vehicleType }),
 		location: z.object(
@@ -26,7 +26,7 @@ export const createRiderSchema = z
 		email: z.email(ERROR_MESSAGES.email),
 		phone: z
 			.string({ error: ERROR_MESSAGES.phone })
-			.min(11, ERROR_MESSAGES.phoneLeast),
+			.min(10, ERROR_MESSAGES.phoneLeast),
 		password: z
 			.string({ error: ERROR_MESSAGES.paswordRequired })
 			.min(6, ERROR_MESSAGES.password),
@@ -61,5 +61,5 @@ export const updateRiderSchema = z.object({
 	email: z.email(ERROR_MESSAGES.email),
 	phone: z
 		.string({ error: ERROR_MESSAGES.phone })
-		.min(11, ERROR_MESSAGES.phoneLeast),
+		.min(10, ERROR_MESSAGES.phoneLeast),
 });

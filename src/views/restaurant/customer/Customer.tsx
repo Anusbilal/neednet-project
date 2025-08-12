@@ -64,7 +64,7 @@ const RestaurantCustomer = () => {
 											state: {
 												customer_name: customer.name,
 												customer_phone: customer.phone,
-												customer_email: customer.email,
+												customer_email: customer.email ?? "",
 												customer_address: customer.address,
 												customer_id: customer.id,
 												customer_locations: customer.location,
@@ -99,7 +99,17 @@ const RestaurantCustomer = () => {
 							<PrimaryButton
 								text='Create New Record'
 								className='min-w-[200px] h-10'
-								onClick={() => navigate("/restaurant/create-task")}
+								onClick={() => {
+									const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(search);
+									const isPhone = /^\d+$/.test(search);
+
+									navigate("/restaurant/create-task", {
+										state: {
+											...(isEmail ? { customer_email: search } : {}),
+											...(isPhone ? { customer_phone: search } : {}),
+										} as TTask,
+									});
+								}}
 							/>
 						</div>
 					)}

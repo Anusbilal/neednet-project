@@ -34,7 +34,7 @@ export const addOrUpdateTask = async (data: Partial<TTask>) => {
 	const customerPayload: Partial<TCustomer> = {
 		name: data.customer_name,
 		phone: data.customer_phone,
-		email: data.customer_email,
+		email: data.customer_email ?? "",
 		address: data.customer_address,
 		location: data.customer_locations,
 		apt_suite_building: data.customer_apt_suite_building,

@@ -11,8 +11,8 @@ export const createTaskSchema = z
 			.regex(/^[^\d]*$/, { message: ERROR_MESSAGES.nameNoNumber }),
 		customer_phone: z
 			.string({ error: ERROR_MESSAGES.customerPhoneRequired })
-			.min(11, ERROR_MESSAGES.phoneLeast),
-		customer_email: z.email(ERROR_MESSAGES.email),
+			.min(10, ERROR_MESSAGES.phoneLeast),
+		customer_email: z.email(ERROR_MESSAGES.email).optional(),
 		customer_address: z.string().min(1, ERROR_MESSAGES.customerAddressRequired),
 		customer_locations: z.object(
 			{

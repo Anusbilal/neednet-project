@@ -7,7 +7,7 @@ export const ERROR_MESSAGES = {
 	email: "Email must be a valid email.",
 	contact_person: "Contact person is required.",
 	phone: "Phone no is required.",
-	phoneLeast: "Phone no must be atleast 11 digits.",
+	phoneLeast: "Phone no must be atleast 10 digits.",
 	paswordRequired: "Password is required.",
 	confirmPaswordRequired: "Confirm password is required.",
 	password: "Password must be at least 6 characters.",
@@ -38,4 +38,5 @@ export const ERROR_MESSAGES = {
 	cityRequired: "City is required.",
 	deliveredToRequired: "Please select alteast one option.",
 	nameNoNumber: "Name must not contain any numbers.",
+	invalidVNFormat: "It must be alphanumeric and hyphens only.",
 };
