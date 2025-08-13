@@ -118,7 +118,7 @@ const Task = () => {
 						name='customer_email'
 						preIcon={EmailIcon}
 						label='Customer Email'
-						placeholder='Enter email'
+						placeholder='Enter email (optional)'
 						value={taskData.customer_email || ""}
 						onChange={handleChange}
 						type='email'
