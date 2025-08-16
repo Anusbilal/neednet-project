@@ -67,13 +67,18 @@ const useRiderTaskDetails = () => {
 		stopPageLoading();
 	}
 
-	const getDirection = (lat?: number, lng?: number) => {
-		if (!lat || !lng) {
+	const getDirection = (address?: string, place_id?: string) => {
+		if (!place_id || !address) {
 			toast.error("No location found.");
 			return;
 		}
+		const origin = "Current Location";
+		const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
+			origin,
+		)}&destination=${encodeURIComponent(
+			address,
+		)}&destination_place_id=${place_id}`;
 
-		const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
 		window.open(url, "_blank");
 	};
 

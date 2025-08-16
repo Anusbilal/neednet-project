@@ -165,11 +165,10 @@ export const getRealTimeTasks = ({
 }) => {
 	const tasksRef = collection(db, "tasks");
 
-	const startOfToday = new Date();
-	startOfToday.setHours(0, 0, 0, 0);
+	const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
 
 	const constraints: QueryConstraint[] = [
-		where("created_at", ">=", startOfToday.toISOString()),
+		where("created_at", ">=", fiveMinutesAgo),
 		orderBy("created_at", "desc"),
 	];
 

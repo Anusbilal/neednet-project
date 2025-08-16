@@ -7,6 +7,7 @@ export type TCustomer = {
 	location: {
 		lat: number;
 		lng: number;
+		place_id: string;
 	};
 	apt_suite_building: string;
 	created_at: Date | string;

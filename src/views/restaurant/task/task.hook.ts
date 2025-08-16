@@ -94,6 +94,7 @@ const useRestaurantTask = () => {
 			customer_locations: {
 				lat: data.lat,
 				lng: data.lng,
+				place_id: data.place_id,
 			},
 			customer_address: data.address,
 			customer_city: data?.city,

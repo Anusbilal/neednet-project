@@ -70,6 +70,7 @@ const useRiderRegistration = () => {
 			location: {
 				lat: data.lat,
 				lng: data.lng,
+				place_id: data.place_id,
 			},
 			address: data.address,
 		}));

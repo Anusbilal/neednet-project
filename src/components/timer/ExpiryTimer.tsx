@@ -5,9 +5,10 @@ import { cn } from "~/helper/utils";
 type TProps = {
 	date: string;
 	className?: string;
+	isRider?: boolean;
 };
 
-const ExpiryTimer = ({ date, className }: TProps) => {
+const ExpiryTimer = ({ date, className, isRider }: TProps) => {
 	const [remaining, setRemaining] = useState(0);
 
 	useEffect(() => {
@@ -25,8 +26,26 @@ const ExpiryTimer = ({ date, className }: TProps) => {
 		return () => clearInterval(interval);
 	}, [date]);
 
+	if (isRider) {
+		if (remaining > 60) return null;
+
+		if (remaining <= 0) return null;
+
+		return (
+			<span>
+				Expiring in{" "}
+				<span className={cn("font-semibold text-danger-400", className)}>
+					1m
+				</span>
+			</span>
+		);
+	}
+
+	// Normal mode
 	const minutes = Math.floor(remaining / 60);
 	const seconds = remaining % 60;
+
+	if (remaining <= 0) return null;
 
 	return (
 		<span

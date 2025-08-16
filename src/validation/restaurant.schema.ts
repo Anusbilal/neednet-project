@@ -18,7 +18,9 @@ export const createRestaurantSchema = z
 			},
 		),
 		email: z.email(ERROR_MESSAGES.email),
-		contact_person: z.string({ error: ERROR_MESSAGES.contact_person }),
+		contact_person: z
+			.string({ error: ERROR_MESSAGES.contact_person })
+			.regex(/^[^\d]*$/, { message: ERROR_MESSAGES.nameNoNumber }),
 		password: z
 			.string({ error: ERROR_MESSAGES.paswordRequired })
 			.min(6, ERROR_MESSAGES.password),
@@ -47,5 +49,7 @@ export const updateRestaurantSchema = z.object({
 		},
 	),
 	email: z.email(ERROR_MESSAGES.email),
-	contact_person: z.string({ error: ERROR_MESSAGES.contact_person }),
+	contact_person: z
+		.string({ error: ERROR_MESSAGES.contact_person })
+		.regex(/^[^\d]*$/, { message: ERROR_MESSAGES.nameNoNumber }),
 });

@@ -11,6 +11,7 @@ export type TTask = {
 	customer_locations: {
 		lat: number;
 		lng: number;
+		place_id: string;
 	};
 	customer_apt_suite_building: string;
 	items_count: number;

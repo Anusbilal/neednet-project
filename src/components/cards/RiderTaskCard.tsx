@@ -112,14 +112,12 @@ const RiderTaskCard = ({
 					) : (
 						<>
 							<span>
-								{isMyTask
-									? `${RIDER_CURRENT_STATUS[status]} at`
-									: "Expiring in"}{" "}
+								{isMyTask && `${RIDER_CURRENT_STATUS[status]} at`}{" "}
 								<span className='font-semibold'>
 									{isMyTask ? (
 										format(updated_at, "h:mm a")
 									) : (
-										<ExpiryTimer date={created_at as string} />
+										<ExpiryTimer date={created_at as string} isRider />
 									)}
 								</span>
 							</span>

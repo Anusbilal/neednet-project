@@ -5,6 +5,7 @@ export type TRestaurant = {
 	location: {
 		lat: number;
 		lng: number;
+		place_id: string;
 	};
 	email: string;
 	contact_person: string;

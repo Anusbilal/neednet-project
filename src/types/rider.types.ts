@@ -9,6 +9,7 @@ export type TRider = {
 	location: {
 		lat: number;
 		lng: number;
+		place_id: string;
 	};
 	payment_method: string;
 	payment_handle: string;

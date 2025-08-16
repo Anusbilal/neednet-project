@@ -90,8 +90,8 @@ const TaskDetails = () => {
 							preIcon={LocationIcon}
 							onClickDirection={() =>
 								getDirection(
-									restaurantData?.location.lat,
-									restaurantData?.location.lng,
+									restaurantData?.address,
+									restaurantData?.location?.place_id,
 								)
 							}
 						/>
@@ -134,8 +134,8 @@ const TaskDetails = () => {
 							preIcon={BuildingIcon}
 							onClickDirection={() =>
 								getDirection(
-									taskData?.customer_locations?.lat,
-									taskData?.customer_locations?.lng,
+									taskData?.customer_address,
+									taskData?.customer_locations?.place_id,
 								)
 							}
 						/>

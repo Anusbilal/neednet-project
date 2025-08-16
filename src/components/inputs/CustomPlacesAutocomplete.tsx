@@ -12,6 +12,7 @@ export type TSelectPlace = {
 	lat: number;
 	lng: number;
 	city?: string;
+	place_id: string;
 };
 
 type TProps = React.ComponentProps<"input"> & {
@@ -121,6 +122,7 @@ function GooglePlacesAutocomplete({
 				lat: place?.location?.lat() ?? 0,
 				lng: place?.location?.lng() ?? 0,
 				city: city,
+				place_id: place?.id ?? "",
 			};
 
 			onPlaceSelect(data);
