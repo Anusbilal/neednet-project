@@ -12,7 +12,7 @@ const ExpiryTimer = ({ date, className, isRider }: TProps) => {
 	const [remaining, setRemaining] = useState(0);
 
 	useEffect(() => {
-		const expiryTime = addMinutes(new Date(date), 5);
+		const expiryTime = addMinutes(new Date(date), 7);
 
 		const update = () => {
 			const now = new Date();
@@ -44,8 +44,6 @@ const ExpiryTimer = ({ date, className, isRider }: TProps) => {
 	// Normal mode
 	const minutes = Math.floor(remaining / 60);
 	const seconds = remaining % 60;
-
-	if (remaining <= 0) return null;
 
 	return (
 		<span

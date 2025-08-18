@@ -161,14 +161,14 @@ export const getRealTimeTasks = ({
 	statusFilter?: string;
 	pageParam?: QueryDocumentSnapshot<DocumentData>;
 	restaurant_id?: string;
-	onUpdate?: (tasks: TTask[]) => void;
+	onUpdate?: (changes?: { type: string; task: TTask }[]) => void;
 }) => {
 	const tasksRef = collection(db, "tasks");
 
-	const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+	const sevenMinutesAgo = new Date(Date.now() - 7 * 60 * 1000).toISOString();
 
 	const constraints: QueryConstraint[] = [
-		where("created_at", ">=", fiveMinutesAgo),
+		where("created_at", ">=", sevenMinutesAgo),
 		orderBy("created_at", "desc"),
 	];
 
@@ -196,7 +196,7 @@ export const getRealTimeTasks = ({
 		const unsubscribe = onSnapshot(q, (snapshot) => {
 			const changes = snapshot.docChanges();
 
-			const updatedTasks: TTask[] = [];
+			const changedTasks: { type: string; task: TTask }[] = [];
 
 			changes.forEach((change) => {
 				const docData = {
@@ -204,9 +204,7 @@ export const getRealTimeTasks = ({
 					...change.doc.data(),
 				} as TTask;
 
-				if (change.type === "modified") {
-					updatedTasks.push(docData);
-				}
+				changedTasks.push({ type: change.type, task: docData });
 			});
 
 			const docs = snapshot.docs.map(
@@ -217,11 +215,7 @@ export const getRealTimeTasks = ({
 					} as TTask),
 			);
 
-			if (updatedTasks.length > 0) {
-				onUpdate?.(updatedTasks);
-			} else {
-				onUpdate?.(docs);
-			}
+			onUpdate?.(changedTasks);
 
 			const lastDoc =
 				snapshot.docs.length > 0

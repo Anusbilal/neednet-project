@@ -2,11 +2,11 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import { db } from ".";
 
 export const changeTaskStatus = onSchedule("every 1 minutes", async () => {
-	const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+	const sevenMinutesAgo = new Date(Date.now() - 7 * 60 * 1000).toISOString();
 
 	const snapshot = await db
 		.collection("tasks")
-		.where("created_at", "<=", fiveMinutesAgo)
+		.where("created_at", "<=", sevenMinutesAgo)
 		.where("status", "==", "pending")
 		.orderBy("created_at", "desc")
 		.get();

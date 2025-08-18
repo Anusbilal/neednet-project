@@ -58,6 +58,7 @@ const CustomDatePicker = ({
 					{...props}
 					wrapperClassName='flex-1'
 					disabled={isDisabled}
+					timeIntervals={15}
 				/>
 
 				{PostIcon && <PostIcon className='size-6 !shrink-0 cursor-pointer' />}

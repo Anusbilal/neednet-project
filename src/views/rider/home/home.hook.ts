@@ -46,35 +46,31 @@ const useRiderHome = () => {
 		initialPageParam: undefined,
 	});
 
-	const onUpdateTask = (updatedTasks: TTask[]) => {
+	const onUpdateTask = (changes?: { type: string; task: TTask }[]) => {
 		queryClient.setQueryData(
 			["rider-home/tasks"],
 			(oldData: InfiniteData<TGetTask>) => {
 				if (!oldData) return oldData;
 
 				const updatedPages = oldData.pages.map((page) => {
-					const pageTaskIds = new Set(page.tasks.map((t) => t.id));
-					const anyUpdated = updatedTasks.some((t) => pageTaskIds.has(t.id));
+					let tasks = [...page.tasks];
 
-					if (anyUpdated) {
-						const updatedPageTasks = page.tasks.map((task) => {
-							const updated = updatedTasks.find((ut) => ut.id === task.id);
-							return updated ?? task;
-						});
+					changes?.forEach(({ type, task }) => {
+						if (type === "added") {
+							if (!tasks.find((t) => t.id === task.id)) {
+								tasks = [task, ...tasks];
+							}
+						} else if (type === "modified") {
+							tasks = tasks.map((t) => (t.id === task.id ? task : t));
+						} else if (type === "removed") {
+							tasks = tasks.filter((t) => t.id !== task.id);
+						}
+					});
 
-						return {
-							...page,
-							tasks: updatedPageTasks,
-						};
-					}
-
-					return page;
+					return { ...page, tasks };
 				});
 
-				return {
-					...oldData,
-					pages: updatedPages,
-				};
+				return { ...oldData, pages: updatedPages };
 			},
 		);
 	};
